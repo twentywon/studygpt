@@ -4,6 +4,9 @@ const sources = {
   31030: '「Japan」, De Aarde en haar Volken, 1867'
 };
 function source(id) {
+  if (id === 'gifu') {
+    return '<a href="https://openstax.org/books/world-history-volume-2/pages/2-3-exchange-in-east-asia" target="_blank" rel="noopener">기후시 역사박물관 · OpenStax, World History 2, §2.3 ↗</a>';
+  }
   return `<a href="https://www.gutenberg.org/ebooks/${id}" target="_blank" rel="noopener">${sources[id]} ↗</a>`;
 }
 function plate(file, title, id, caption) {

@@ -90,6 +90,9 @@ function route() {
   $('#shade').click();
   $('aside').replaceChildren();
   document.body.classList.toggle('browsing', !reading);
+  document.body.classList.toggle('reader', reading === introduction);
+  const nav = $('header nav');
+  if (nav) nav.remove();
   $('#library').innerHTML = icon('layout-grid')+'내 강좌';
   if (current) {
     state.course = +match[1];
@@ -168,10 +171,40 @@ function coursePage() {
   $('#first').onclick = () => showDialog('강의 추가');
   document.querySelectorAll('button.lectureRow').forEach(btn=>btn.onclick=()=>select(state.course,btn.dataset.l));
 }
+function chapterLinks() {
+  const links = [];
+  introduction.sections.forEach((section, index) => {
+    links.push(`<button class="section" data-anchor="part${index}">${section.title}</button>`);
+    const content = document.createElement('template');
+    content.innerHTML = section.html;
+    content.content.querySelectorAll('h3').forEach((heading,sub) => {
+      links.push(`<button class="section sub" data-anchor="part${index}-${sub}">${escapeText(heading.textContent)}</button>`);
+    });
+  });
+  links.push('<button class="section" data-anchor="references">사료와 참고 문헌</button>');
+  return links.join('');
+}
+
 function sidebar() {
   const {title,lessons} = course();
   const done = lessons.filter(l => l.done).length;
   const percent = Math.round(100*done/(totalLessons(course()) || 1));
+  if (lesson() === introduction) {
+    $('aside').innerHTML = `<button id="switch">${icon('library')} 일본근대사 ${icon('chevron-right')}</button>
+      <div class="progress">학습 진도 <b>${percent}%</b></div>
+      <div class="railTitle">제1강　강의 목차</div>${chapterLinks()}`;
+    $('#switch').onclick = $('#library').onclick;
+    $('aside').onclick = event => {
+      const anchor = event.target.dataset.anchor;
+      if (!anchor) return;
+      $('#shade').click();
+      if (tab !== '강의 내용') switchTab('강의 내용');
+      document.getElementById(anchor).scrollIntoView();
+    };
+    markSection();
+    return;
+  }
+  $('aside').onclick = null;
   $('aside').innerHTML = `
     <button id="switch"><span>${escapeText(title)}</span>${icon('chevron-down')}</button>
     <div class="progress">학습 진도 <b>${percent}%</b></div>
@@ -195,6 +228,20 @@ function sidebar() {
   markSection();
 }
 function markSection() {
+  if (document.body.classList.contains('reader')) {
+    const links = [...document.querySelectorAll('[data-anchor]')];
+    const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const active = atEnd ? links.at(-1) : links.findLast(link => document.getElementById(link.dataset.anchor)?.getBoundingClientRect().top <= 130);
+    const current = tab === '강의 내용' ? active || links[0] : null;
+    if (current && !current.classList.contains('current')) {
+      const rail = $('aside');
+      const box = current.getBoundingClientRect();
+      if (box.bottom > innerHeight || box.top < rail.getBoundingClientRect().top)
+        rail.scrollTop += box.top - innerHeight / 2;
+    }
+    links.forEach(link => link.classList.toggle('current', link === current));
+    return;
+  }
   const parts = [...document.querySelectorAll('article section')];
   let current = parts.findLastIndex(s=>s.getBoundingClientRect().top < 180);
   if(window.scrollY + innerHeight >= document.documentElement.scrollHeight-2) current = parts.length-1;
@@ -208,10 +255,14 @@ function render() {
   const supplementary = document.createElement('div');
   if(l === introduction) supplementary.innerHTML = l.sections.map(s=>s.html).join('');
   const minutes = Math.ceil((supplementary.textContent.length + l.sections.reduce((sum,s)=>sum+(s.body || "").length,0))/400);
-  $('main').innerHTML = `
+  if (l === introduction) {
+    $('main').innerHTML = `<div class="byline">일본근대사　 /　 제1강　 ·　 1603–1853년　 ·　 약 ${minutes}분</div>
+      <h1>${l.title}</h1><article></article>`;
+    $('#library').insertAdjacentHTML('afterend','<nav></nav>');
+  } else $('main').innerHTML = `
     <div class="hero ${l.period?'print':''}">
       <strong>${label(course(),state.lesson)}</strong>
-      <h1>${l===introduction?'에도의 질서와<br>흑선의 등장':escapeText(l.title)}</h1>
+      <h1>${escapeText(l.title)}</h1>
       <div class="facts">${icon('clock')} 약 ${minutes}분 ${l.period?`<i></i>${icon('calendar-days')} ${l.period}년`:''}</div>
     </div>
     <nav></nav><article></article>`;
@@ -226,7 +277,7 @@ function switchTab(name) {
   $('nav').innerHTML = tabs.map(([label,id])=>`<button class="tab ${label===tab?'selected':''}" data-name="${label}">${icon(id)}${label}</button>`).join('')+
     `<button id="size" title="글자 크기 변경" aria-label="글자 크기 변경">Aa</button>
     <button id="bookmark" aria-label="북마크" aria-pressed="${!!l.star}">${icon('bookmark')}</button>`;
-  document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>switchTab(btn.dataset.name));
+  document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{ switchTab(btn.dataset.name); window.scrollTo(0,0); });
   $('#bookmark').onclick = e => {
     l.star = !l.star;
     e.currentTarget.setAttribute('aria-pressed', l.star);
@@ -251,7 +302,13 @@ function switchTab(name) {
         ${s.note?`<div class="note">${icon('lightbulb')}${escapeText(s.note)}</div>`:''}
       </section>`).join('') + `${l===introduction ? l.references : ''}<footer>${l.quiz?'<button id="review">확인 퀴즈 풀기</button>':''}
         <button class="primary" id="done"></button></footer>`;
-    if(l.quiz) $('#review').onclick = () => { switchTab('확인 퀴즈'); $('nav').scrollIntoView(); };
+    if (l === introduction) {
+      document.querySelectorAll('article section').forEach(section => {
+        section.querySelectorAll('h3').forEach((heading,sub) => heading.id = section.id + '-' + sub);
+      });
+      $('.references').id = 'references';
+    }
+    if(l.quiz) $('#review').onclick = () => { switchTab('확인 퀴즈'); window.scrollTo(0,0); };
     const updateDone = () => $('#done').innerHTML = icon('check')+(l.done?'학습 완료 취소':'학습 완료');
     updateDone();
     $('#done').onclick = () => { l.done=!l.done; save(); sidebar(); updateDone(); };

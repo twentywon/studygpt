@@ -228,3 +228,111 @@ details p{font-size:.95em;margin-top:0}
   .unit .lectureRow em,.period{font-size:13px}
   .unit h3{font-size:17px}
 }
+
+/* Japanese history reading view */
+.reader {
+  --blue:#a4d8bb;
+  --line:#343a37;
+  --muted:#a9b2ab;
+  --paper:#161a18;
+  --panel:#212623;
+  background:var(--paper);
+  color:#e7ebe8;
+  color-scheme:dark;
+}
+.reader header {position:sticky;top:0;z-index:2;background:var(--paper)}
+.reader .row {width:95%;height:62px;gap:26px}
+.reader #brand {font-size:19px}
+.reader #brand span {color:#15291f;width:29px;height:29px;border-radius:7px}
+.reader #brand svg {width:20px;height:20px}
+.reader #create,.reader .tab svg {display:none}
+.reader #library,.reader .tab {font-size:14px}
+.reader nav {height:100%;border:0;gap:22px;margin:0}
+.reader #size {color:#e8efe9}
+.reader #layout {max-width:1200px;grid-template-columns:238px minmax(0,780px);gap:6%}
+.reader aside {height:calc(100dvh - 63px);top:63px;padding:37px 20px 45px 0;scrollbar-width:thin;scrollbar-color:#434b46 transparent}
+.reader #switch {justify-content:flex-start;font-size:16px;gap:10px}
+.reader #switch svg {color:var(--blue);width:17px}
+.reader .railTitle {font-size:12px;color:var(--muted);margin:28px 0 12px}
+.reader .section {padding:7px 0 7px 13px;font-size:14px;font-weight:600;color:#c3cbc5;border-left:2px solid var(--line);word-break:keep-all}
+.reader .section:before,.reader .section:after {display:none}
+.reader .sub {font-size:13px;font-weight:450;color:#9ba69e;padding:5px 0 5px 25px}
+.reader .current,.reader .section:hover {border-color:var(--blue);color:var(--blue)}
+.reader main {padding-top:45px}
+.reader .byline {color:var(--blue);font-size:14px;font-weight:550}
+.reader h1 {font:700 48px/1.4 "Noto Serif CJK KR","Nanum Myeongjo",serif;letter-spacing:-.06em;margin:10px 0 22px}
+.reader article {padding:0;color:#d3d9d5;line-height:1.95;letter-spacing:-.012em}
+.reader h2,.reader h3,.reader b,.reader strong {color:#f2f4ed}
+.reader section,.reader h3,.reader .references {scroll-margin-top:80px}
+.reader section {padding:44px 0 30px}
+.reader section:first-child {padding-top:0}
+.reader #part0 h2 {font:600 1.15em/1.5 Pretendard,sans-serif;color:#d8e6dc}
+.reader #part0 h2 span {display:none}
+.reader h2 {font:700 1.55em/1.5 "Noto Serif CJK KR","Nanum Myeongjo",serif}
+.reader h2 span {font:500 .65em Pretendard,sans-serif}
+.reader h3 {font-size:1.15em}
+.reader p {margin:1.05em 0}
+.reader .focus {padding:21px 26px;margin:26px 0;background:#20372b;border-radius:8px;color:#d4e4da;font-size:.95em}
+.reader .focus b {display:block;margin-bottom:5px;color:#b2e5c6}
+.reader ol {margin:0;padding-left:1.4em}
+.reader li::marker {color:var(--blue)}
+.reader blockquote,.reader details,.reader .routes,.reader .option,.reader textarea {background:var(--panel);border-color:var(--line)}
+.reader blockquote {border-left:3px solid #64977a;word-break:normal}
+.reader summary,.reader .routes span,.reader .active {color:var(--blue)}
+.reader .active {border-color:var(--blue);background:#21372b}
+.reader figcaption,.reader small,.reader .references {color:var(--muted)}
+.reader figcaption {font-size:.78em;line-height:1.7}
+.reader figure img {border-radius:6px;max-height:600px;object-fit:contain}
+.reader th {color:#d3e3d9;background:#29322d}
+.reader table {background:var(--panel)}
+.reader .primary {color:#15291f}
+.reader .primary:hover {background:#c0efd2}
+.reader dialog {background:#202722}
+.reader .org,.reader .bars,.reader .journey {background:var(--panel);border-radius:8px;padding:24px;font-size:.9em}
+.org {text-align:center}
+.org>div:not(.branches),.branches div,.journey div {border:1px solid #5c6c63;padding:10px;border-radius:5px}
+.org>div:not(.branches) {max-width:300px;margin:auto}
+.org small {display:block}
+.org span,.journey span {color:var(--blue)}
+.branches {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.org figcaption,.bars figcaption,.journey figcaption {text-align:left;margin-top:20px}
+.bars div {display:grid;grid-template-columns:7em 1fr 3em;align-items:center;gap:8px;margin-top:14px}
+.bars b {text-align:right;font-variant-numeric:tabular-nums}
+.bars span {height:19px;background:#69bc90;border-radius:2px}
+.bars div:nth-of-type(2) span {background:#85958b}
+.journey {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px}
+.journey figcaption {width:100%}
+.reader .chronicle {list-style:none;border-left:1px solid #517c65;margin:26px 0 38px 8px;padding:0 0 0 26px}
+.chronicle li {position:relative;font-size:.93em;margin-bottom:23px}
+.chronicle li:before {content:"";position:absolute;background:var(--blue);left:-31px;top:10px;width:9px;height:9px;border-radius:50%}
+.chronicle time {display:block;color:var(--blue);font-weight:650}
+.chronicle b {display:block}
+@media(max-width:1000px){
+  .reader #layout {grid-template-columns:205px minmax(0,1fr);gap:4%}
+}
+@media(max-width:800px){
+  .reader.open aside {top:0;height:100dvh;background:var(--paper);padding:24px 18px}
+  .reader.open #shade {z-index:3}
+  .reader.open aside {z-index:4}
+  .reader main {padding-top:24px}
+  .reader .row {gap:12px}
+  .reader nav {gap:12px}
+  .reader h1 {font-size:36px}
+  .reader h2 {font-size:1.3em}
+  .reader .focus,.reader .bars,.reader .org,.reader .journey {padding:16px}
+}
+@media(max-width:600px){
+  .reader #brand {display:none}
+  .reader nav {margin-left:auto}
+  .reader #library,.reader .tab {font-size:13px}
+  .reader .byline {font-size:12px}
+  .reader .journey {flex-direction:column}
+  .journey div {width:100%;text-align:center}
+  .journey span {transform:rotate(90deg)}
+  .reader .bars {font-size:14px}
+  .reader article {line-height:1.85}
+}
+@media(max-width:370px){
+  .reader nav,.reader .row {gap:8px}
+  .reader #library,.reader .tab {font-size:12px}
+}
