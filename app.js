@@ -1,0 +1,307 @@
+const $ = selector => document.querySelector(selector);
+const icon = name => `<svg aria-hidden="true"><use href="icons.svg#${name}"/></svg>`;
+const escapeText = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const key = 'studygpt.v1';
+const state = JSON.parse(localStorage.getItem(key)) || {
+  courses: [{title:'일본근대사', lessons:[{}]}],
+  course:0, lesson:0, size:1
+};
+const course = () => state.courses[state.course];
+const lesson = () => course().lessons[state.lesson];
+let tab = '강의 내용';
+let timer;
+function notify(message) {
+  const box = $('[role=status]');
+  box.textContent = message;
+  box.hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(() => box.hidden = true, 2300);
+}
+function save() {
+  try { localStorage.setItem(key, JSON.stringify(state, (key,value) => {
+    if(value !== introduction) return value;
+    const {id,done,memo,star,answers} = value;
+    return {id,done,memo,star,answers};
+  })); }
+  catch { notify('브라우저 저장 공간이 부족하거나 저장이 차단됐습니다.'); }
+}
+$('#brand span').innerHTML = icon('book-open');
+$('#library').insertAdjacentHTML('afterbegin',icon('layout-grid'));
+$('#create').insertAdjacentHTML('afterbegin',icon('plus'));
+$('#menu').innerHTML = icon('menu');
+$('#menu').onclick = () => document.body.classList.add('open');
+$('#shade').onclick = () => document.body.classList.remove('open');
+$('#brand').onclick = () => location.hash = 'home';
+$('#library').onclick = () => $('article') ? select(state.course) : $('#brand').click();
+$('#create').onclick = () => showDialog('강좌 개설');
+
+const covers = {
+  일본근대사: ['japan', '후지산', 'J. W. Spalding, Japan and Around the World (1855)', 60403],
+  러시아근대사: ['russia', '모스크바 크렘린', 'Thomas W. Knox, The Boy Travellers in the Russian Empire (1887)', 60086],
+  경제학원론: ['economics', '뉴욕 증권거래소 회의장', 'Henry Clews, Fifty Years in Wall Street (1908)', 70377]
+};
+const japan = state.courses[0];
+const previous = japan.lessons[0];
+const introduction = {
+  ...firstLesson, memo: previous.memo, star: previous.star, done: previous.done,
+  answers: previous.id === firstLesson.id ? previous.answers : {}
+};
+japan.lessons[0] = introduction;
+const planned = syllabus.reduce((sum,part) => sum + part.topics.length, 0);
+
+function totalLessons(c) {
+  return c === japan ? planned + c.lessons.length - 1 : c.lessons.length;
+}
+
+function label(c,index) {
+  return c === japan && index > 0 ? '보충 '+index : '제'+(index+1)+'강';
+}
+
+function syllabusRows() {
+  let number = 0;
+  return syllabus.map((part,i) => `
+    <div class="unit">
+      <h3>${i+1}부 · ${part.title}</h3>
+      ${part.topics.map(([period,title,question]) => {
+        number++;
+        const content = `<b>제${number}강</b>
+          <span><strong>${title}</strong><small>${question}</small></span>
+          <span class="period">${period}${period.endsWith('년대') ? '' : '년'}</span>`;
+        return number === 1
+          ? `<button class="lectureRow available" data-l="0">${content}<em>${introduction.done ? '복습하기' : '강의 보기'}${icon('chevron-right')}</em></button>`
+          : `<div class="lectureRow planned">${content}<em>준비 중</em></div>`;
+      }).join('')}
+    </div>`).join('');
+}
+for (const title of Object.keys(covers)) {
+  if (!state.courses.some(c => c.title === title)) state.courses.push({title, lessons:[]});
+}
+
+function select(c,l) {
+  const target = l === undefined ? '#course/'+c : '#course/'+c+'/'+l;
+  if(location.hash === target) route();
+  else location.hash = target;
+}
+
+function route() {
+  const match = location.hash.match(/^#course\/(\d+)(?:\/(\d+))?$/);
+  const current = match && state.courses[+match[1]];
+  const reading = current && current.lessons[+match[2]];
+  $('#shade').click();
+  $('aside').replaceChildren();
+  document.body.classList.toggle('browsing', !reading);
+  $('#library').innerHTML = icon('layout-grid')+'내 강좌';
+  if (current) {
+    state.course = +match[1];
+    state.lesson = reading ? +match[2] : 0;
+    document.title = current.title + ' · StudyGPT';
+    if (reading) {
+      tab = '강의 내용';
+      $('#library').innerHTML = icon('list')+'강의 목록';
+      render();
+    } else {
+      coursePage();
+    }
+  } else {
+    catalog();
+  }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+history.scrollRestoration = 'manual';
+
+function catalog() {
+  document.title = '내 강좌 · StudyGPT';
+  const saved = state.courses.flatMap((c,i) => c.lessons.flatMap((l,j) =>
+    l.star ? [`<button class="option" data-c="${i}" data-l="${j}">${escapeText(c.title)} · ${label(c,j)}. ${escapeText(l.title)}${icon('chevron-right')}</button>`] : []));
+  $('main').innerHTML = `
+    <div class="catalogTitle"><h1>내 강좌</h1>
+      <input type="search" placeholder="강좌 검색" aria-label="강좌 검색">
+    </div>
+    <div class="cards">${state.courses.map((c,i)=>{
+      const total = totalLessons(c);
+      const completed = c.lessons.filter(l=>l.done).length;
+      const cover = Object.hasOwn(covers,c.title) && covers[c.title];
+      return `<button class="card" data-c="${i}">
+        <span class="art ${cover ? cover[0] : 'blank'}">${cover ? '' : icon('book-open')}</span>
+        <span class="cardBody">
+          <span class="cardTitle">${escapeText(c.title)}${icon('chevron-right')}</span>
+          <span class="cardInfo">${icon('book-open')} 총 ${total}강${c===japan?' · '+c.lessons.length+'강 공개':''}
+            <span>${total ? Math.round(100*completed/total)+'% 완료' : '강의 준비 중'}</span>
+          </span>
+          <progress aria-label="학습 진도" value="${completed}" max="${total || 1}"></progress>
+        </span>
+      </button>`;
+    }).join('')}</div>
+    <p id="empty" hidden>검색 결과가 없습니다.</p>
+    ${saved.length ? '<div id="stars"><h2>'+icon('bookmark')+'북마크</h2>'+saved.join('')+'</div>' : ''}`;
+  document.querySelectorAll('[data-c]').forEach(btn => btn.onclick = () => select(btn.dataset.c,btn.dataset.l));
+  $('input[type=search]').oninput = e => {
+    const query = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.card').forEach((card,i) => {
+      card.hidden = !state.courses[i].title.toLowerCase().includes(query);
+    });
+    $('#empty').hidden = !!$('.card:not([hidden])');
+    if($('#stars')) $('#stars').hidden = !!query;
+  };
+}
+
+function coursePage() {
+  const {title,lessons} = course();
+  const cover = Object.hasOwn(covers,title) && covers[title];
+  $('main').innerHTML = `
+    <button class="back">${icon('chevron-right')} 내 강좌</button>
+    <div class="courseHeader">
+      <h1>${escapeText(title)}</h1>
+      <div>총 ${totalLessons(course())}강 · ${course()===japan?lessons.length+'강 공개 · ':''} ${lessons.filter(l=>l.done).length}강 완료</div>
+      ${cover ? `<div class="art ${cover[0]}"></div>` : ''}
+    </div>
+    <div class="listTitle"><h2>강의 목록</h2><button id="first" class="primary">${icon('plus')} 강의 추가</button></div>
+    ${course() === japan ? syllabusRows() : ''}
+    ${course() === japan && lessons.length > 1 ? '<h3>보충 강의</h3>' : ''}
+    ${lessons.map((l,i)=>l===introduction ? '' : `<button class="lectureRow"  data-l="${i}">
+      <b>${label(course(),i)}</b><span>${escapeText(l.title)}</span>
+      ${l.done ? icon('circle-check') : icon('chevron-right')}
+    </button>`).join('')}${lessons.length ? '' : '<p class="emptyCourse">아직 등록된 강의가 없습니다. 첫 강의를 추가해 보세요.</p>'}
+    ${cover ? `<p class="credit">표지 · ${cover[1]} &nbsp; <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/${cover[3]}">${cover[2]} ↗</a></p>` : ''}`;
+  $('.back').onclick = $('#brand').onclick;
+  $('#first').onclick = () => showDialog('강의 추가');
+  document.querySelectorAll('button.lectureRow').forEach(btn=>btn.onclick=()=>select(state.course,btn.dataset.l));
+}
+function sidebar() {
+  const {title,lessons} = course();
+  const done = lessons.filter(l => l.done).length;
+  const percent = Math.round(100*done/(totalLessons(course()) || 1));
+  $('aside').innerHTML = `
+    <button id="switch"><span>${escapeText(title)}</span>${icon('chevron-down')}</button>
+    <div class="progress">학습 진도 <b>${percent}%</b></div>
+    <progress value="${percent}" max="100" aria-label="학습 진도"></progress>
+    <div class="caption">공개 강의 <span>${lessons.length}</span></div>
+    ${lessons.map((l,i) => `
+      <button class="lesson ${l===lesson()?'active':''}" data-index="${i}">
+        ${icon(l.done?'circle-check':'file-text')}<span>${label(course(),i)}. ${escapeText(l.title)}</span>
+      </button>
+      ${l===lesson() ? l.sections.map((s,j)=>`<button class="section" data-section="${j}">${escapeText(s.title)}</button>`).join('') : ''}
+    `).join('')}
+    <button class="add">${icon('plus')} 강의 추가</button>`;
+  $('#switch').onclick = $('#library').onclick;
+  document.querySelectorAll('.lesson').forEach(btn => btn.onclick = () => select(state.course,+btn.dataset.index));
+  document.querySelectorAll('.section').forEach(btn => btn.onclick = () => {
+    $('#shade').click();
+    if(tab !== '강의 내용') switchTab('강의 내용');
+    $('#part'+btn.dataset.section).scrollIntoView({behavior:'smooth'});
+  });
+  $('.add').onclick = () => showDialog('강의 추가');
+  markSection();
+}
+function markSection() {
+  const parts = [...document.querySelectorAll('article section')];
+  let current = parts.findLastIndex(s=>s.getBoundingClientRect().top < 180);
+  if(window.scrollY + innerHeight >= document.documentElement.scrollHeight-2) current = parts.length-1;
+  document.querySelectorAll('.section').forEach((btn,i)=>btn.classList.toggle('current',parts.length>0 && i===Math.max(0,current)));
+}
+window.addEventListener('scroll',markSection,{passive:true});
+
+function render() {
+  const l = lesson();
+  document.title = course().title + ' · StudyGPT';
+  const supplementary = document.createElement('div');
+  if(l === introduction) supplementary.innerHTML = l.sections.map(s=>s.html).join('');
+  const minutes = Math.ceil((supplementary.textContent.length + l.sections.reduce((sum,s)=>sum+(s.body || "").length,0))/400);
+  $('main').innerHTML = `
+    <div class="hero ${l.period?'print':''}">
+      <strong>${label(course(),state.lesson)}</strong>
+      <h1>${l===introduction?'에도의 질서와<br>흑선의 등장':escapeText(l.title)}</h1>
+      <div class="facts">${icon('clock')} 약 ${minutes}분 ${l.period?`<i></i>${icon('calendar-days')} ${l.period}년`:''}</div>
+    </div>
+    <nav></nav><article></article>`;
+  switchTab(tab);
+  sidebar();
+}
+function switchTab(name) {
+  tab = name;
+  const l = lesson();
+  const tabs = [['강의 내용','book-open'],['내 메모','notebook-pen']];
+  if(l.quiz) tabs.splice(1,0,['확인 퀴즈','circle-help']);
+  $('nav').innerHTML = tabs.map(([label,id])=>`<button class="tab ${label===tab?'selected':''}" data-name="${label}">${icon(id)}${label}</button>`).join('')+
+    `<button id="size" title="글자 크기 변경" aria-label="글자 크기 변경">Aa</button>
+    <button id="bookmark" aria-label="북마크" aria-pressed="${!!l.star}">${icon('bookmark')}</button>`;
+  document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>switchTab(btn.dataset.name));
+  $('#bookmark').onclick = e => {
+    l.star = !l.star;
+    e.currentTarget.setAttribute('aria-pressed', l.star);
+    notify(l.star?'내 강좌의 북마크에 저장했습니다.':'북마크를 해제했습니다.');
+    save();
+  };
+  const article = $('article');
+  function resize() { article.style.fontSize = [16,18,21][state.size]+'px'; }
+  resize();
+  $('#size').onclick = () => { state.size=(state.size+1)%3; resize(); save(); };
+  if(tab==='내 메모') {
+    article.innerHTML = '<h2>내 메모</h2><textarea aria-label="내 메모" placeholder="기억하고 싶은 내용을 적어 보세요."></textarea><small>이 브라우저에 자동 저장됩니다.</small>';
+    $('article textarea').value = l.memo || '';
+    $('article textarea').oninput = e => { l.memo=e.target.value; save(); };
+  } else if(tab==='확인 퀴즈') {
+    quiz(l);
+  } else {
+    article.innerHTML = l.sections.map((s,i)=>`
+      <section id="part${i}">
+        <h2><span>${String(i+1).padStart(2,'0')}</span>${escapeText(s.title)}</h2>
+        ${l===introduction ? s.html : escapeText(s.body).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('')}
+        ${s.note?`<div class="note">${icon('lightbulb')}${escapeText(s.note)}</div>`:''}
+      </section>`).join('') + `${l===introduction ? l.references : ''}<footer>${l.quiz?'<button id="review">확인 퀴즈 풀기</button>':''}
+        <button class="primary" id="done"></button></footer>`;
+    if(l.quiz) $('#review').onclick = () => { switchTab('확인 퀴즈'); $('nav').scrollIntoView(); };
+    const updateDone = () => $('#done').innerHTML = icon('check')+(l.done?'학습 완료 취소':'학습 완료');
+    updateDone();
+    $('#done').onclick = () => { l.done=!l.done; save(); sidebar(); updateDone(); };
+  }
+  markSection();
+}
+function quiz(l) {
+  l.answers ||= {};
+  $('article').innerHTML = l.quiz.map(([question,options,answer,info],i)=>{
+    const choice = l.answers[i];
+    return `<section><h3>${i+1}. ${question}</h3>
+      ${options.map((o,j)=>`<button class="option ${j===choice?'active':''}" data-q="${i}" data-a="${j}">${o}</button>`).join('')}
+      ${choice===undefined?'':`<p>${answer===choice?'정답입니다! '+info:'다시 생각해 보세요.'}</p>`}</section>`;
+  }).join('');
+  document.querySelectorAll('.option').forEach(btn=>btn.onclick=()=>{
+    l.answers[btn.dataset.q] = +btn.dataset.a;
+    save();
+    quiz(l);
+  });
+}
+function showDialog(action) {
+  const dialog = $('dialog');
+  const form = $('form');
+  const adding = action==='강의 추가';
+  form.innerHTML = `<h2>${action}<button type="button" aria-label="닫기">${icon('x')}</button></h2>`;
+    form.innerHTML += `<label>${adding?'강의 제목':'강좌 이름'}<input required maxlength="80" name="title" pattern=".*\\S.*" autofocus></label>
+      ${adding?'<label>강의 내용<textarea required name="body" placeholder="빈 줄로 문단을 구분하세요."></textarea></label>':''}
+      <button class="primary">${action}</button>`;
+    form.onsubmit = e => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const title = data.get('title').trim();
+      if(adding) {
+        const body = data.get('body').trim();
+        if(!body) {
+          const field = form.elements.body;
+          field.setCustomValidity('강의 내용을 입력하세요.');
+          field.oninput = () => field.setCustomValidity('');
+          return field.reportValidity();
+        }
+        course().lessons.push({title,sections:[{title,body}]});
+        select(state.course,course().lessons.length-1);
+      } else {
+        state.courses.push({title,lessons:[]});
+        select(state.courses.length-1);
+      }
+      save();
+      dialog.close();
+    };
+  $('form h2 button').onclick = () => dialog.close();
+  dialog.showModal();
+}
+route();
