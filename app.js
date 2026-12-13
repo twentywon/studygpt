@@ -276,7 +276,24 @@ function switchTab(name) {
   if(l.quiz) tabs.splice(1,0,['확인 퀴즈','circle-help']);
   $('nav').innerHTML = tabs.map(([label,id])=>`<button class="tab ${label===tab?'selected':''}" data-name="${label}">${icon(id)}${label}</button>`).join('')+
     `<button id="size" title="글자 크기 변경" aria-label="글자 크기 변경">Aa</button>
+    ${l === introduction ? '<button id="theme" type="button" aria-label="다크 모드"></button>' : ''}
     <button id="bookmark" aria-label="북마크" aria-pressed="${!!l.star}">${icon('bookmark')}</button>`;
+  if (l === introduction) {
+    const themeButton = $('#theme');
+    const applyTheme = () => {
+      const dark = state.readerTheme !== 'light';
+      document.body.dataset.readerTheme = dark ? 'dark' : 'light';
+      themeButton.setAttribute('aria-pressed', dark);
+      themeButton.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+      themeButton.innerHTML = icon(dark ? 'sun' : 'moon');
+    };
+    applyTheme();
+    themeButton.onclick = () => {
+      state.readerTheme = state.readerTheme === 'light' ? 'dark' : 'light';
+      applyTheme();
+      save();
+    };
+  }
   document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{ switchTab(btn.dataset.name); window.scrollTo(0,0); });
   $('#bookmark').onclick = e => {
     l.star = !l.star;

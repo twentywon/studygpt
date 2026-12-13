@@ -236,58 +236,83 @@ details p{font-size:.95em;margin-top:0}
   --muted:#a9b2ab;
   --paper:#161a18;
   --panel:#212623;
+  --body-text:#d3d9d5;
+  --heading-text:#f2f4ed;
+  --sidebar-text:#c3cbc5;
+  --accent-panel:#20372b;
+  --table-header:#29322d;
+  --button-text:#15291f;
+  --button-hover:#c0efd2;
   background:var(--paper);
   color:#e7ebe8;
   color-scheme:dark;
 }
+.reader[data-reader-theme="light"] {
+  --blue:#246043;
+  --line:#d9e1d9;
+  --muted:#526257;
+  --paper:#fafbf8;
+  --panel:#eff3ee;
+  --body-text:#303d34;
+  --heading-text:#1d2b23;
+  --sidebar-text:#37473c;
+  --accent-panel:#e4f0e6;
+  --table-header:#e5ebe4;
+  --button-text:#fff;
+  --button-hover:#194a32;
+  color:var(--heading-text);
+  color-scheme:light;
+}
 .reader header {position:sticky;top:0;z-index:2;background:var(--paper)}
 .reader .row {width:95%;height:62px;gap:26px}
 .reader #brand {font-size:19px}
-.reader #brand span {color:#15291f;width:29px;height:29px;border-radius:7px}
+.reader #brand span {color:var(--button-text);width:29px;height:29px;border-radius:7px}
 .reader #brand svg {width:20px;height:20px}
 .reader #create,.reader .tab svg {display:none}
 .reader #library,.reader .tab {font-size:14px}
 .reader nav {height:100%;border:0;gap:22px;margin:0}
-.reader #size {color:#e8efe9}
+.reader #theme {justify-content:center;min-width:24px;min-height:36px}
+.reader #theme svg {fill:none}
+.reader #theme:focus-visible {outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
 .reader #layout {max-width:1200px;grid-template-columns:238px minmax(0,780px);gap:6%}
 .reader aside {height:calc(100dvh - 63px);top:63px;padding:37px 20px 45px 0;scrollbar-width:thin;scrollbar-color:#434b46 transparent}
 .reader #switch {justify-content:flex-start;font-size:16px;gap:10px}
 .reader #switch svg {color:var(--blue);width:17px}
 .reader .railTitle {font-size:12px;color:var(--muted);margin:28px 0 12px}
-.reader .section {padding:7px 0 7px 13px;font-size:14px;font-weight:600;color:#c3cbc5;border-left:2px solid var(--line);word-break:keep-all}
+.reader .section {padding:7px 0 7px 13px;font-size:14px;font-weight:600;color:var(--sidebar-text);border-left:2px solid var(--line);word-break:keep-all}
 .reader .section:before,.reader .section:after {display:none}
-.reader .sub {font-size:13px;font-weight:450;color:#9ba69e;padding:5px 0 5px 25px}
+.reader .sub {font-size:13px;font-weight:450;color:var(--muted);padding:5px 0 5px 25px}
 .reader .current,.reader .section:hover {border-color:var(--blue);color:var(--blue)}
 .reader main {padding-top:45px}
 .reader .byline {color:var(--blue);font-size:14px;font-weight:550}
 .reader h1 {font:700 48px/1.4 "Noto Serif CJK KR","Nanum Myeongjo",serif;letter-spacing:-.06em;margin:10px 0 22px}
-.reader article {padding:0;color:#d3d9d5;line-height:1.95;letter-spacing:-.012em}
-.reader h2,.reader h3,.reader b,.reader strong {color:#f2f4ed}
+.reader article {padding:0;color:var(--body-text);line-height:1.95;letter-spacing:-.012em}
+.reader h2,.reader h3,.reader b,.reader strong {color:var(--heading-text)}
 .reader section,.reader h3,.reader .references {scroll-margin-top:80px}
 .reader section {padding:44px 0 30px}
 .reader section:first-child {padding-top:0}
-.reader #part0 h2 {font:600 1.15em/1.5 Pretendard,sans-serif;color:#d8e6dc}
+.reader #part0 h2 {font:600 1.15em/1.5 Pretendard,sans-serif}
 .reader #part0 h2 span {display:none}
 .reader h2 {font:700 1.55em/1.5 "Noto Serif CJK KR","Nanum Myeongjo",serif}
 .reader h2 span {font:500 .65em Pretendard,sans-serif}
 .reader h3 {font-size:1.15em}
 .reader p {margin:1.05em 0}
-.reader .focus {padding:21px 26px;margin:26px 0;background:#20372b;border-radius:8px;color:#d4e4da;font-size:.95em}
-.reader .focus b {display:block;margin-bottom:5px;color:#b2e5c6}
+.reader .focus {padding:21px 26px;margin:26px 0;background:var(--accent-panel);border-radius:8px;font-size:.95em}
+.reader .focus b {display:block;margin-bottom:5px;color:var(--blue)}
 .reader ol {margin:0;padding-left:1.4em}
 .reader li::marker {color:var(--blue)}
 .reader blockquote,.reader details,.reader .routes,.reader .option,.reader textarea {background:var(--panel);border-color:var(--line)}
 .reader blockquote {border-left:3px solid #64977a;word-break:normal}
 .reader summary,.reader .routes span,.reader .active {color:var(--blue)}
-.reader .active {border-color:var(--blue);background:#21372b}
+.reader .active {border-color:var(--blue);background:var(--accent-panel)}
 .reader figcaption,.reader small,.reader .references {color:var(--muted)}
 .reader figcaption {font-size:.78em;line-height:1.7}
 .reader figure img {border-radius:6px;max-height:600px;object-fit:contain}
-.reader th {color:#d3e3d9;background:#29322d}
+.reader th {color:var(--heading-text);background:var(--table-header)}
 .reader table {background:var(--panel)}
-.reader .primary {color:#15291f}
-.reader .primary:hover {background:#c0efd2}
-.reader dialog {background:#202722}
+.reader .primary {color:var(--button-text)}
+.reader .primary:hover {background:var(--button-hover)}
+.reader dialog {background:var(--panel)}
 .reader .org,.reader .bars,.reader .journey {background:var(--panel);border-radius:8px;padding:24px;font-size:.9em}
 .org {text-align:center}
 .org>div:not(.branches),.branches div,.journey div {border:1px solid #5c6c63;padding:10px;border-radius:5px}
