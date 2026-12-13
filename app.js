@@ -19,7 +19,7 @@ function notify(message) {
 }
 function save() {
   try { localStorage.setItem(key, JSON.stringify(state, (key,value) => {
-    if(value !== introduction) return value;
+    if(!isPublishedLesson(value)) return value;
     const {id,done,memo,star,answers} = value;
     return {id,done,memo,star,answers};
   })); }
@@ -41,20 +41,26 @@ const covers = {
   경제학원론: ['economics', '뉴욕 증권거래소 회의장', 'Henry Clews, Fifty Years in Wall Street (1908)', 70377]
 };
 const japan = state.courses[0];
-const previous = japan.lessons[0];
-const introduction = {
-  ...firstLesson, memo: previous.memo, star: previous.star, done: previous.done,
-  answers: previous.id === firstLesson.id ? previous.answers : {}
-};
-japan.lessons[0] = introduction;
+const savedJapanLessons = japan.lessons;
+const publishedLessons = [firstLesson, secondLesson].map((content, index) => {
+  const previous = savedJapanLessons.find(item => item.id === content.id)
+    ?? (index === 0 ? savedJapanLessons[0] : undefined);
+  const { memo, star, done } = previous ?? {};
+  return { ...content, memo, star, done, answers: previous?.id === content.id ? previous.answers : {} };
+});
+const isPublishedLesson = item => publishedLessons.includes(item);
+const supplementalLessons = savedJapanLessons.slice(1)
+  .filter(item => !publishedLessons.some(published => published.id === item.id));
+japan.lessons = [...publishedLessons, ...supplementalLessons];
 const planned = syllabus.reduce((sum,part) => sum + part.topics.length, 0);
 
 function totalLessons(c) {
-  return c === japan ? planned + c.lessons.length - 1 : c.lessons.length;
+  return c === japan ? planned + c.lessons.length - publishedLessons.length : c.lessons.length;
 }
 
 function label(c,index) {
-  return c === japan && index > 0 ? '보충 '+index : '제'+(index+1)+'강';
+  return c === japan && index >= publishedLessons.length
+    ? '보충 '+(index - publishedLessons.length + 1) : '제'+(index+1)+'강';
 }
 
 function syllabusRows() {
@@ -67,8 +73,9 @@ function syllabusRows() {
         const content = `<b>제${number}강</b>
           <span><strong>${title}</strong><small>${question}</small></span>
           <span class="period">${period}${period.endsWith('년대') ? '' : '년'}</span>`;
-        return number === 1
-          ? `<button class="lectureRow available" data-l="0">${content}<em>${introduction.done ? '복습하기' : '강의 보기'}${icon('chevron-right')}</em></button>`
+        const published = publishedLessons[number - 1];
+        return published
+          ? `<button class="lectureRow available" data-l="${number - 1}">${content}<em>${published.done ? '복습하기' : '강의 보기'}${icon('chevron-right')}</em></button>`
           : `<div class="lectureRow planned">${content}<em>준비 중</em></div>`;
       }).join('')}
     </div>`).join('');
@@ -90,7 +97,7 @@ function route() {
   $('#shade').click();
   $('aside').replaceChildren();
   document.body.classList.toggle('browsing', !reading);
-  document.body.classList.toggle('reader', reading === introduction);
+  document.body.classList.toggle('reader', isPublishedLesson(reading));
   const nav = $('header nav');
   if (nav) nav.remove();
   $('#library').innerHTML = icon('layout-grid')+'내 강좌';
@@ -161,8 +168,8 @@ function coursePage() {
     </div>
     <div class="listTitle"><h2>강의 목록</h2><button id="first" class="primary">${icon('plus')} 강의 추가</button></div>
     ${course() === japan ? syllabusRows() : ''}
-    ${course() === japan && lessons.length > 1 ? '<h3>보충 강의</h3>' : ''}
-    ${lessons.map((l,i)=>l===introduction ? '' : `<button class="lectureRow"  data-l="${i}">
+    ${course() === japan && lessons.length > publishedLessons.length ? '<h3>보충 강의</h3>' : ''}
+    ${lessons.map((l,i)=>isPublishedLesson(l) ? '' : `<button class="lectureRow" data-l="${i}">
       <b>${label(course(),i)}</b><span>${escapeText(l.title)}</span>
       ${l.done ? icon('circle-check') : icon('chevron-right')}
     </button>`).join('')}${lessons.length ? '' : '<p class="emptyCourse">아직 등록된 강의가 없습니다. 첫 강의를 추가해 보세요.</p>'}
@@ -171,9 +178,9 @@ function coursePage() {
   $('#first').onclick = () => showDialog('강의 추가');
   document.querySelectorAll('button.lectureRow').forEach(btn=>btn.onclick=()=>select(state.course,btn.dataset.l));
 }
-function chapterLinks() {
+function chapterLinks(lesson) {
   const links = [];
-  introduction.sections.forEach((section, index) => {
+  lesson.sections.forEach((section, index) => {
     links.push(`<button class="section" data-anchor="part${index}">${section.title}</button>`);
     const content = document.createElement('template');
     content.innerHTML = section.html;
@@ -189,10 +196,10 @@ function sidebar() {
   const {title,lessons} = course();
   const done = lessons.filter(l => l.done).length;
   const percent = Math.round(100*done/(totalLessons(course()) || 1));
-  if (lesson() === introduction) {
+  if (isPublishedLesson(lesson())) {
     $('aside').innerHTML = `<button id="switch">${icon('library')} 일본근대사 ${icon('chevron-right')}</button>
       <div class="progress">학습 진도 <b>${percent}%</b></div>
-      <div class="railTitle">제1강　강의 목차</div>${chapterLinks()}`;
+      <div class="railTitle">${label(course(),state.lesson)}　강의 목차</div>${chapterLinks(lesson())}`;
     $('#switch').onclick = $('#library').onclick;
     $('aside').onclick = event => {
       const anchor = event.target.dataset.anchor;
@@ -253,10 +260,10 @@ function render() {
   const l = lesson();
   document.title = course().title + ' · StudyGPT';
   const supplementary = document.createElement('div');
-  if(l === introduction) supplementary.innerHTML = l.sections.map(s=>s.html).join('');
+  if(isPublishedLesson(l)) supplementary.innerHTML = l.sections.map(s=>s.html).join('');
   const minutes = Math.ceil((supplementary.textContent.length + l.sections.reduce((sum,s)=>sum+(s.body || "").length,0))/400);
-  if (l === introduction) {
-    $('main').innerHTML = `<div class="byline">일본근대사　 /　 제1강　 ·　 1603–1853년　 ·　 약 ${minutes}분</div>
+  if (isPublishedLesson(l)) {
+    $('main').innerHTML = `<div class="byline">일본근대사　 /　 ${label(course(),state.lesson)}　 ·　 ${l.period}년　 ·　 약 ${minutes}분</div>
       <h1>${l.title}</h1><article></article>`;
     $('#library').insertAdjacentHTML('afterend','<nav></nav>');
   } else $('main').innerHTML = `
@@ -272,16 +279,17 @@ function render() {
 function switchTab(name) {
   tab = name;
   const l = lesson();
+  const published = isPublishedLesson(l);
   const tabs = [['강의 내용','book-open'],['내 메모','notebook-pen']];
   if(l.quiz) tabs.splice(1,0,['확인 퀴즈','circle-help']);
   $('nav').innerHTML = tabs.map(([label,id])=>`<button class="tab ${label===tab?'selected':''}" data-name="${label}">${icon(id)}${label}</button>`).join('')+
     `<button id="size" title="글자 크기 변경" aria-label="글자 크기 변경">Aa</button>
-    ${l === introduction ? '<button id="theme" type="button" aria-label="다크 모드"></button>' : ''}
+    ${published ? '<button id="theme" type="button" aria-label="다크 모드"></button>' : ''}
     <button id="bookmark" aria-label="북마크" aria-pressed="${!!l.star}">${icon('bookmark')}</button>`;
-  if (l === introduction) {
+  if (published) {
     const themeButton = $('#theme');
     const applyTheme = () => {
-      const dark = state.readerTheme !== 'light';
+      const dark = state.readerTheme === 'dark';
       document.body.dataset.readerTheme = dark ? 'dark' : 'light';
       themeButton.setAttribute('aria-pressed', dark);
       themeButton.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
@@ -289,7 +297,7 @@ function switchTab(name) {
     };
     applyTheme();
     themeButton.onclick = () => {
-      state.readerTheme = state.readerTheme === 'light' ? 'dark' : 'light';
+      state.readerTheme = state.readerTheme === 'dark' ? 'light' : 'dark';
       applyTheme();
       save();
     };
@@ -315,11 +323,11 @@ function switchTab(name) {
     article.innerHTML = l.sections.map((s,i)=>`
       <section id="part${i}">
         <h2><span>${String(i+1).padStart(2,'0')}</span>${escapeText(s.title)}</h2>
-        ${l===introduction ? s.html : escapeText(s.body).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('')}
+        ${published ? s.html : escapeText(s.body).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('')}
         ${s.note?`<div class="note">${icon('lightbulb')}${escapeText(s.note)}</div>`:''}
-      </section>`).join('') + `${l===introduction ? l.references : ''}<footer>${l.quiz?'<button id="review">확인 퀴즈 풀기</button>':''}
+      </section>`).join('') + `${published ? l.references : ''}<footer>${l.quiz?'<button id="review">확인 퀴즈 풀기</button>':''}
         <button class="primary" id="done"></button></footer>`;
-    if (l === introduction) {
+    if (published) {
       document.querySelectorAll('article section').forEach(section => {
         section.querySelectorAll('h3').forEach((heading,sub) => heading.id = section.id + '-' + sub);
       });
