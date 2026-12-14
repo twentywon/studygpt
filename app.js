@@ -40,48 +40,63 @@ const covers = {
   러시아근대사: ['russia', '모스크바 크렘린', 'Thomas W. Knox, The Boy Travellers in the Russian Empire (1887)', 60086],
   경제학원론: ['economics', '뉴욕 증권거래소 회의장', 'Henry Clews, Fifty Years in Wall Street (1908)', 70377]
 };
-const japan = state.courses[0];
-const savedJapanLessons = japan.lessons;
-const publishedLessons = [firstLesson, secondLesson].map((content, index) => {
-  const previous = savedJapanLessons.find(item => item.id === content.id)
-    ?? (index === 0 ? savedJapanLessons[0] : undefined);
-  const { memo, star, done } = previous ?? {};
-  return { ...content, memo, star, done, answers: previous?.id === content.id ? previous.answers : {} };
-});
-const isPublishedLesson = item => publishedLessons.includes(item);
-const supplementalLessons = savedJapanLessons.slice(1)
-  .filter(item => !publishedLessons.some(published => published.id === item.id));
-japan.lessons = [...publishedLessons, ...supplementalLessons];
-const planned = syllabus.reduce((sum,part) => sum + part.topics.length, 0);
+for (const title of Object.keys(covers)) {
+  if (!state.courses.some(c => c.title === title)) state.courses.push({title, lessons:[]});
+}
+
+const curricula = new Map();
+const publishedLessons = new Set();
+const isPublishedLesson = item => publishedLessons.has(item);
+
+function installCurriculum(target, units, lessons, legacyFirst = false) {
+  const saved = target.lessons;
+  const available = lessons.map((content, index) => {
+    const previous = saved.find(item => item.id === content.id)
+      ?? (legacyFirst && index === 0 ? saved[0] : undefined);
+    const { memo, star, done } = previous ?? {};
+    const published = { ...content, memo, star, done, answers: previous?.id === content.id ? previous.answers : {} };
+    publishedLessons.add(published);
+    return published;
+  });
+  const supplemental = saved.slice(legacyFirst ? 1 : 0)
+    .filter(item => !available.some(published => published.id === item.id));
+  target.lessons = [...available, ...supplemental];
+  curricula.set(target, { units, available });
+}
+
+installCurriculum(state.courses[0], syllabus, [firstLesson, secondLesson], true);
+const economics = state.courses.find(c => c.title === '경제학원론');
+installCurriculum(economics, economicsSyllabus, [economicsFirstLesson]);
 
 function totalLessons(c) {
-  return c === japan ? planned + c.lessons.length - publishedLessons.length : c.lessons.length;
+  const curriculum = curricula.get(c);
+  if (!curriculum) return c.lessons.length;
+  const planned = curriculum.units.reduce((sum, part) => sum + part.topics.length, 0);
+  return planned + c.lessons.length - curriculum.available.length;
 }
 
 function label(c,index) {
-  return c === japan && index >= publishedLessons.length
-    ? '보충 '+(index - publishedLessons.length + 1) : '제'+(index+1)+'강';
+  const curriculum = curricula.get(c);
+  return curriculum && index >= curriculum.available.length
+    ? '보충 '+(index - curriculum.available.length + 1) : '제'+(index+1)+'강';
 }
 
-function syllabusRows() {
+function syllabusRows({ units, available }) {
   let number = 0;
-  return syllabus.map((part,i) => `
+  return units.map((part,i) => `
     <div class="unit">
       <h3>${i+1}부 · ${part.title}</h3>
       ${part.topics.map(([period,title,question]) => {
         number++;
         const content = `<b>제${number}강</b>
           <span><strong>${title}</strong><small>${question}</small></span>
-          <span class="period">${period}${period.endsWith('년대') ? '' : '년'}</span>`;
-        const published = publishedLessons[number - 1];
+          ${period ? `<span class="period">${period}${period.endsWith('년대') ? '' : '년'}</span>` : ''}`;
+        const published = available[number - 1];
         return published
           ? `<button class="lectureRow available" data-l="${number - 1}">${content}<em>${published.done ? '복습하기' : '강의 보기'}${icon('chevron-right')}</em></button>`
           : `<div class="lectureRow planned">${content}<em>준비 중</em></div>`;
       }).join('')}
     </div>`).join('');
-}
-for (const title of Object.keys(covers)) {
-  if (!state.courses.some(c => c.title === title)) state.courses.push({title, lessons:[]});
 }
 
 function select(c,l) {
@@ -132,11 +147,12 @@ function catalog() {
       const total = totalLessons(c);
       const completed = c.lessons.filter(l=>l.done).length;
       const cover = Object.hasOwn(covers,c.title) && covers[c.title];
+      const curriculum = curricula.get(c);
       return `<button class="card" data-c="${i}">
         <span class="art ${cover ? cover[0] : 'blank'}">${cover ? '' : icon('book-open')}</span>
         <span class="cardBody">
           <span class="cardTitle">${escapeText(c.title)}${icon('chevron-right')}</span>
-          <span class="cardInfo">${icon('book-open')} 총 ${total}강${c===japan?' · '+c.lessons.length+'강 공개':''}
+          <span class="cardInfo">${icon('book-open')} 총 ${total}강${curriculum?' · '+curriculum.available.length+'강 공개':''}
             <span>${total ? Math.round(100*completed/total)+'% 완료' : '강의 준비 중'}</span>
           </span>
           <progress aria-label="학습 진도" value="${completed}" max="${total || 1}"></progress>
@@ -159,16 +175,17 @@ function catalog() {
 function coursePage() {
   const {title,lessons} = course();
   const cover = Object.hasOwn(covers,title) && covers[title];
+  const curriculum = curricula.get(course());
   $('main').innerHTML = `
     <button class="back">${icon('chevron-right')} 내 강좌</button>
     <div class="courseHeader">
       <h1>${escapeText(title)}</h1>
-      <div>총 ${totalLessons(course())}강 · ${course()===japan?lessons.length+'강 공개 · ':''} ${lessons.filter(l=>l.done).length}강 완료</div>
+      <div>총 ${totalLessons(course())}강 · ${curriculum?curriculum.available.length+'강 공개 · ':''} ${lessons.filter(l=>l.done).length}강 완료</div>
       ${cover ? `<div class="art ${cover[0]}"></div>` : ''}
     </div>
     <div class="listTitle"><h2>강의 목록</h2><button id="first" class="primary">${icon('plus')} 강의 추가</button></div>
-    ${course() === japan ? syllabusRows() : ''}
-    ${course() === japan && lessons.length > publishedLessons.length ? '<h3>보충 강의</h3>' : ''}
+    ${curriculum ? syllabusRows(curriculum) : ''}
+    ${curriculum && lessons.length > curriculum.available.length ? '<h3>보충 강의</h3>' : ''}
     ${lessons.map((l,i)=>isPublishedLesson(l) ? '' : `<button class="lectureRow" data-l="${i}">
       <b>${label(course(),i)}</b><span>${escapeText(l.title)}</span>
       ${l.done ? icon('circle-check') : icon('chevron-right')}
@@ -188,7 +205,7 @@ function chapterLinks(lesson) {
       links.push(`<button class="section sub" data-anchor="part${index}-${sub}">${escapeText(heading.textContent)}</button>`);
     });
   });
-  links.push('<button class="section" data-anchor="references">사료와 참고 문헌</button>');
+  links.push(`<button class="section" data-anchor="references">${lesson.referenceTitle ?? '사료와 참고 문헌'}</button>`);
   return links.join('');
 }
 
@@ -197,7 +214,7 @@ function sidebar() {
   const done = lessons.filter(l => l.done).length;
   const percent = Math.round(100*done/(totalLessons(course()) || 1));
   if (isPublishedLesson(lesson())) {
-    $('aside').innerHTML = `<button id="switch">${icon('library')} 일본근대사 ${icon('chevron-right')}</button>
+    $('aside').innerHTML = `<button id="switch">${icon('library')} ${escapeText(title)} ${icon('chevron-right')}</button>
       <div class="progress">학습 진도 <b>${percent}%</b></div>
       <div class="railTitle">${label(course(),state.lesson)}　강의 목차</div>${chapterLinks(lesson())}`;
     $('#switch').onclick = $('#library').onclick;
@@ -263,7 +280,7 @@ function render() {
   if(isPublishedLesson(l)) supplementary.innerHTML = l.sections.map(s=>s.html).join('');
   const minutes = Math.ceil((supplementary.textContent.length + l.sections.reduce((sum,s)=>sum+(s.body || "").length,0))/400);
   if (isPublishedLesson(l)) {
-    $('main').innerHTML = `<div class="byline">일본근대사　 /　 ${label(course(),state.lesson)}　 ·　 ${l.period}년　 ·　 약 ${minutes}분</div>
+    $('main').innerHTML = `<div class="byline">${escapeText(course().title)}　 /　 ${label(course(),state.lesson)}${l.period ? `　 ·　 ${l.period}년` : ''}　 ·　 약 ${minutes}분</div>
       <h1>${l.title}</h1><article></article>`;
     $('#library').insertAdjacentHTML('afterend','<nav></nav>');
   } else $('main').innerHTML = `
@@ -332,6 +349,7 @@ function switchTab(name) {
         section.querySelectorAll('h3').forEach((heading,sub) => heading.id = section.id + '-' + sub);
       });
       $('.references').id = 'references';
+      l.mount?.(article);
     }
     if(l.quiz) $('#review').onclick = () => { switchTab('확인 퀴즈'); window.scrollTo(0,0); };
     const updateDone = () => $('#done').innerHTML = icon('check')+(l.done?'학습 완료 취소':'학습 완료');

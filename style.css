@@ -209,6 +209,9 @@ header{background:white}
 /* Curriculum and optional source commentary */
 .unit h3{margin:30px 0 12px;font-size:19px}
 .unit .lectureRow{display:grid;grid-template-columns:66px 1fr 145px 104px;gap:14px;line-height:1.4}
+@media(min-width:801px){
+  .unit .lectureRow:not(:has(.period)){grid-template-columns:66px 1fr 104px}
+}
 .unit .lectureRow span{margin:0}
 .lectureRow small{display:block;font-size:15px;margin-top:5px;color:#58677d;font-weight:400}
 .lectureRow em,.period{font-size:14px;font-style:normal;color:var(--muted);text-align:right}
@@ -334,6 +337,28 @@ details p{font-size:.95em;margin-top:0}
 .chronicle li:before {content:"";position:absolute;background:var(--blue);left:-31px;top:10px;width:9px;height:9px;border-radius:50%}
 .chronicle time {display:block;color:var(--blue);font-weight:650}
 .chronicle b {display:block}
+.production-graph {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:clamp(12px,4vw,24px);
+}
+.production-graph canvas {
+  display:block;
+  width:min(100%,600px);
+  height:auto;
+  margin:0 auto;
+  border-radius:6px;
+}
+.production-graph label {margin:16px 0 3px;font-size:.9em}
+.production-graph input {
+  display:block;
+  padding:0;
+  border:0;
+  margin:0 0 6px;
+  accent-color:var(--blue);
+}
+.production-graph output {display:block;min-height:3em;font-size:.9em}
 @media(max-width:1000px){
   .reader #layout {grid-template-columns:205px minmax(0,1fr);gap:4%}
 }

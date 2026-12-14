@@ -2,7 +2,8 @@ const sources = {
   60403: 'J. W. Spalding, Japan and Around the World, 뉴욕, 1855',
   13051: 'J. M. W. Silver, Sketches of Japanese Manners and Customs, 런던, 1867',
   31030: '「Japan」, De Aarde en haar Volken, 1867',
-  62121: 'John L. Stoddard’s Lectures, Vol. III, Japan I, 1897'
+  62121: 'John L. Stoddard’s Lectures, Vol. III, Japan I, 1897',
+  70377: 'Henry Clews, Fifty Years in Wall Street, 1908'
 };
 function source(id) {
   if (id === 'gifu') {
