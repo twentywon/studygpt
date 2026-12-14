@@ -1,11 +1,11 @@
 const japanTopics = syllabus.flatMap(unit => unit.topics);
 
-function historyLesson(number, {sections, timeline, references, quiz}) {
+function historyLesson(number, {sections, timeline, references, quiz, quizVersion}) {
   const [period, title, question] = japanTopics[number - 1];
   const chapters = sections.map(([heading, text], index) => ({
     title: heading,
-    html: (index === 0 ? `<div class="focus"><b>이 강의의 질문</b>${question}</div>` : '') +
-      text.trim().split(/\n\s*\n/).map(block => block.startsWith('<figure')
+    html: (index === 0 && !text.includes('class="focus"') ? `<div class="focus"><b>이 강의의 질문</b>${question}</div>` : '') +
+      text.trim().split(/\n\s*\n/).map(block => /^<(figure|h3|div)\b/.test(block)
         ? block
         : `<p>${block.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('')
   }));
@@ -15,7 +15,7 @@ function historyLesson(number, {sections, timeline, references, quiz}) {
       `<li><time>${date}</time><b>${event}</b>${explanation}</li>`).join('')}</ol>`
   });
   return {
-    id: `japan-${number}`, title, period, sections: chapters, quiz,
+    id: `japan-${number}`, title, period, sections: chapters, quiz, quizVersion,
     references: `<div class="references"><h2>사료와 참고 문헌</h2><ul>${references.map(item =>
       `<li>${item}</li>`).join('')}</ul></div>`
   };

@@ -1,4 +1,5 @@
 const sources = {
+  43541: "어니스트 사토, A Diplomat in Japan, 런던, 1921",
   60403: 'J. W. Spalding, Japan and Around the World, 뉴욕, 1855',
   13051: 'J. M. W. Silver, Sketches of Japanese Manners and Customs, 런던, 1867',
   31030: '「Japan」, De Aarde en haar Volken, 1867',

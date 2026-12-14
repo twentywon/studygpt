@@ -376,15 +376,16 @@ function switchTab(name) {
   markSection();
 }
 function quiz(l) {
+  const answerKey = i => l.quizVersion ? `v${l.quizVersion}-${i}` : i;
   l.answers ||= {};
   $('article').innerHTML = l.quiz.map(([question,options,answer,info],i)=>{
-    const choice = l.answers[i];
+    const choice = l.answers[answerKey(i)];
     return `<section><h3>${i+1}. ${question}</h3>
       ${options.map((o,j)=>`<button class="option ${j===choice?'active':''}" data-q="${i}" data-a="${j}">${o}</button>`).join('')}
       ${choice===undefined?'':`<p>${answer===choice?'정답입니다! '+info:'다시 생각해 보세요.'}</p>`}</section>`;
   }).join('');
   document.querySelectorAll('.option').forEach(btn=>btn.onclick=()=>{
-    l.answers[btn.dataset.q] = +btn.dataset.a;
+    l.answers[answerKey(btn.dataset.q)] = +btn.dataset.a;
     save();
     quiz(l);
   });
