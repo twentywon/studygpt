@@ -3,11 +3,26 @@ const sources = {
   13051: 'J. M. W. Silver, Sketches of Japanese Manners and Customs, 런던, 1867',
   31030: '「Japan」, De Aarde en haar Volken, 1867',
   62121: 'John L. Stoddard’s Lectures, Vol. III, Japan I, 1897',
-  70377: 'Henry Clews, Fifty Years in Wall Street, 1908'
+  70377: 'Henry Clews, Fifty Years in Wall Street, 1908',
+  27604: 'Frank Brinkley·기쿠치 다이로쿠, A History of the Japanese People, 1915',
+  13368: 'F. A. McKenzie, Korea’s Fight for Freedom, 1920',
+  685: 'Manhattan Engineer District, The Atomic Bombings of Hiroshima and Nagasaki, 1946'
+};
+const openStaxHistory = {
+  meiji: ['9-1-the-second-industrial-revolution', 'OpenStax, §9.1'],
+  ganghwa: ['9-3-colonial-empires', 'OpenStax, §9.3'],
+  mandates: ['12-4-old-empires-and-new-colonies', 'OpenStax, §12.4'],
+  interwar: ['12-5-resistance-civil-rights-and-democracy', 'OpenStax, §12.5'],
+  theater: ['13-2-theaters-of-war', 'OpenStax, §13.2'],
+  surrender: ['13-5-out-of-the-ashes', 'OpenStax, §13.5']
 };
 function source(id) {
   if (id === 'gifu') {
     return '<a href="https://openstax.org/books/world-history-volume-2/pages/2-3-exchange-in-east-asia" target="_blank" rel="noopener">기후시 역사박물관 · OpenStax, World History 2, §2.3 ↗</a>';
+  }
+  if (Object.hasOwn(openStaxHistory, id)) {
+    const [page, label] = openStaxHistory[id];
+    return `<a href="https://openstax.org/books/world-history-volume-2/pages/${page}" target="_blank" rel="noopener">${label} ↗</a>`;
   }
   return `<a href="https://www.gutenberg.org/ebooks/${id}" target="_blank" rel="noopener">${sources[id]} ↗</a>`;
 }

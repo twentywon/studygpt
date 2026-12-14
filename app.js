@@ -64,7 +64,11 @@ function installCurriculum(target, units, lessons, legacyFirst = false) {
   curricula.set(target, { units, available });
 }
 
-installCurriculum(state.courses[0], syllabus, [firstLesson, secondLesson], true);
+const japan = state.courses[0];
+installCurriculum(japan, syllabus, [
+  firstLesson, secondLesson, ...japanRestoration, ...japanEmpire,
+  ...japanMassPolitics, ...japanInterwar, ...japanWartime
+], true);
 const economics = state.courses.find(c => c.title === '경제학원론');
 installCurriculum(economics, economicsSyllabus, [economicsFirstLesson]);
 
@@ -81,6 +85,10 @@ function label(c,index) {
     ? '보충 '+(index - curriculum.available.length + 1) : '제'+(index+1)+'강';
 }
 
+function formatPeriod(period) {
+  return period.endsWith('년대') ? period : period + '년';
+}
+
 function syllabusRows({ units, available }) {
   let number = 0;
   return units.map((part,i) => `
@@ -90,7 +98,7 @@ function syllabusRows({ units, available }) {
         number++;
         const content = `<b>제${number}강</b>
           <span><strong>${title}</strong><small>${question}</small></span>
-          ${period ? `<span class="period">${period}${period.endsWith('년대') ? '' : '년'}</span>` : ''}`;
+          ${period ? `<span class="period">${formatPeriod(period)}</span>` : ''}`;
         const published = available[number - 1];
         return published
           ? `<button class="lectureRow available" data-l="${number - 1}">${content}<em>${published.done ? '복습하기' : '강의 보기'}${icon('chevron-right')}</em></button>`
@@ -280,7 +288,7 @@ function render() {
   if(isPublishedLesson(l)) supplementary.innerHTML = l.sections.map(s=>s.html).join('');
   const minutes = Math.ceil((supplementary.textContent.length + l.sections.reduce((sum,s)=>sum+(s.body || "").length,0))/400);
   if (isPublishedLesson(l)) {
-    $('main').innerHTML = `<div class="byline">${escapeText(course().title)}　 /　 ${label(course(),state.lesson)}${l.period ? `　 ·　 ${l.period}년` : ''}　 ·　 약 ${minutes}분</div>
+    $('main').innerHTML = `<div class="byline">${escapeText(course().title)}　 /　 ${label(course(),state.lesson)}${l.period ? `　 ·　 ${formatPeriod(l.period)}` : ''}　 ·　 약 ${minutes}분</div>
       <h1>${l.title}</h1><article></article>`;
     $('#library').insertAdjacentHTML('afterend','<nav></nav>');
   } else $('main').innerHTML = `
@@ -293,6 +301,15 @@ function render() {
   switchTab(tab);
   sidebar();
 }
+
+function adjacentHistoryLessons() {
+  if (course() !== japan || !isPublishedLesson(lesson())) return '';
+  const available = curricula.get(japan).available;
+  const links = [state.lesson - 1, state.lesson + 1].filter(index => available[index])
+    .map(index => `<a href="#course/${state.course}/${index}">${label(japan,index)} · ${available[index].title}</a>`);
+  return `<div class="adjacent-lessons" role="navigation" aria-label="이전 및 다음 강의">${links.join('')}</div>`;
+}
+
 function switchTab(name) {
   tab = name;
   const l = lesson();
@@ -343,7 +360,7 @@ function switchTab(name) {
         ${published ? s.html : escapeText(s.body).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('')}
         ${s.note?`<div class="note">${icon('lightbulb')}${escapeText(s.note)}</div>`:''}
       </section>`).join('') + `${published ? l.references : ''}<footer>${l.quiz?'<button id="review">확인 퀴즈 풀기</button>':''}
-        <button class="primary" id="done"></button></footer>`;
+        <button class="primary" id="done"></button></footer>${adjacentHistoryLessons()}`;
     if (published) {
       document.querySelectorAll('article section').forEach(section => {
         section.querySelectorAll('h3').forEach((heading,sub) => heading.id = section.id + '-' + sub);

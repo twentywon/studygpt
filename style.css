@@ -337,6 +337,16 @@ details p{font-size:.95em;margin-top:0}
 .chronicle li:before {content:"";position:absolute;background:var(--blue);left:-31px;top:10px;width:9px;height:9px;border-radius:50%}
 .chronicle time {display:block;color:var(--blue);font-weight:650}
 .chronicle b {display:block}
+.adjacent-lessons {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px 24px;
+  margin:28px 0 0;
+  padding:18px 0 0;
+  border-top:1px solid var(--line);
+  font-size:.9em;
+}
 .production-graph {
   background:var(--panel);
   border:1px solid var(--line);
