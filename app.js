@@ -70,7 +70,10 @@ installCurriculum(japan, syllabus, [
   ...japanMassPolitics, ...japanInterwar, ...japanWartime
 ], true);
 const economics = state.courses.find(c => c.title === '경제학원론');
-installCurriculum(economics, economicsSyllabus, [economicsFirstLesson]);
+installCurriculum(economics, economicsSyllabus, [
+  economicsFirstLesson, ...economicsChoices, ...economicsMarkets, ...economicsFirms,
+  ...economicsIndicators, ...economicsMacro, ...economicsPolicy
+]);
 
 function totalLessons(c) {
   const curriculum = curricula.get(c);
@@ -114,7 +117,7 @@ function select(c,l) {
 }
 
 function route() {
-  const match = location.hash.match(/^#course\/(\d+)(?:\/(\d+))?$/);
+  const match = location.hash.match(/^#course\/(\d+)(?:\/(\d+)(?:\/(term-\d+))?)?$/);
   const current = match && state.courses[+match[1]];
   const reading = current && current.lessons[+match[2]];
   $('#shade').click();
@@ -139,6 +142,10 @@ function route() {
     catalog();
   }
   window.scrollTo(0,0);
+  if (reading && match[3] && current === economics) {
+    const term = document.getElementById(match[3]);
+    if (term) focusEconomicsTerm(term);
+  }
 }
 window.addEventListener('hashchange',route);
 history.scrollRestoration = 'manual';
@@ -201,6 +208,7 @@ function coursePage() {
     ${cover ? `<p class="credit">표지 · ${cover[1]} &nbsp; <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/${cover[3]}">${cover[2]} ↗</a></p>` : ''}`;
   $('.back').onclick = $('#brand').onclick;
   $('#first').onclick = () => showDialog('강의 추가');
+  if (course() === economics) economicsGlossary($('.courseHeader'), curriculum.available, state.course);
   document.querySelectorAll('button.lectureRow').forEach(btn=>btn.onclick=()=>select(state.course,btn.dataset.l));
 }
 function chapterLinks(lesson) {
@@ -302,11 +310,11 @@ function render() {
   sidebar();
 }
 
-function adjacentHistoryLessons() {
-  if (course() !== japan || !isPublishedLesson(lesson())) return '';
-  const available = curricula.get(japan).available;
+function adjacentLessons() {
+  if (!isPublishedLesson(lesson())) return '';
+  const available = curricula.get(course()).available;
   const links = [state.lesson - 1, state.lesson + 1].filter(index => available[index])
-    .map(index => `<a href="#course/${state.course}/${index}">${label(japan,index)} · ${available[index].title}</a>`);
+    .map(index => `<a href="#course/${state.course}/${index}">${label(course(),index)} · ${available[index].title}</a>`);
   return `<div class="adjacent-lessons" role="navigation" aria-label="이전 및 다음 강의">${links.join('')}</div>`;
 }
 
@@ -360,13 +368,14 @@ function switchTab(name) {
         ${published ? s.html : escapeText(s.body).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('')}
         ${s.note?`<div class="note">${icon('lightbulb')}${escapeText(s.note)}</div>`:''}
       </section>`).join('') + `${published ? l.references : ''}<footer>${l.quiz?'<button id="review">확인 퀴즈 풀기</button>':''}
-        <button class="primary" id="done"></button></footer>${adjacentHistoryLessons()}`;
+        <button class="primary" id="done"></button></footer>${adjacentLessons()}`;
     if (published) {
       document.querySelectorAll('article section').forEach(section => {
         section.querySelectorAll('h3').forEach((heading,sub) => heading.id = section.id + '-' + sub);
       });
       $('.references').id = 'references';
       l.mount?.(article);
+      if (course() === economics) indexEconomicsLesson(article);
     }
     if(l.quiz) $('#review').onclick = () => { switchTab('확인 퀴즈'); window.scrollTo(0,0); };
     const updateDone = () => $('#done').innerHTML = icon('check')+(l.done?'학습 완료 취소':'학습 완료');

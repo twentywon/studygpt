@@ -398,3 +398,54 @@ details p{font-size:.95em;margin-top:0}
   .reader nav,.reader .row {gap:8px}
   .reader #library,.reader .tab {font-size:12px}
 }
+
+/* Economics experiments inherit the reading theme. */
+.econ-lab {padding:clamp(12px,3.6vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:.94em;--series-b:#067c70;--series-c:#b55417}
+[data-reader-theme="dark"] .econ-lab {--series-b:#70d9c4;--series-c:#ffb675}
+.econ-lab-heading,.econ-lab label {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.econ-lab button {color:var(--blue);font-size:.87em;flex-shrink:0;padding:5px 10px;background:var(--paper);border:1px solid var(--line);border-radius:7px}
+.econ-lab svg {display:block;width:100%;height:auto;overflow:visible;margin:8px 0 16px}
+.econ-lab svg text {stroke:none;font:18px Pretendard,sans-serif;fill:var(--sidebar-text);font-variant-numeric:tabular-nums}
+.econ-lab .axis {stroke:var(--muted);stroke-width:1.5}
+.econ-lab .grid {stroke:var(--line)}
+.econ-lab .guide {stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 5}
+.econ-lab polyline {fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round}
+.econ-lab polyline.series-1 {stroke-dasharray:12 6}
+.econ-lab polyline.series-2 {stroke-dasharray:4 4}
+.econ-lab circle {fill:currentColor;stroke:var(--paper);stroke-width:2.5}
+.econ-lab .series-0,.econ-lab label b {color:var(--blue)}
+.econ-lab .series-1 {color:var(--series-b)}
+.econ-lab .series-2 {color:var(--series-c)}
+.econ-key {display:flex;flex-wrap:wrap;gap:0 14px;font-size:.85em;margin-top:10px;font-weight:600}
+.econ-key span:before {display:inline-block;content:'';width:1.3em;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.econ-key .series-1:before {border-top-style:dashed}
+.econ-key .series-2:before {border-top-style:dotted}
+.econ-lab label {font-weight:600}
+.econ-lab label b {font-variant-numeric:tabular-nums;white-space:nowrap}
+.econ-lab input {display:block;width:100%;accent-color:var(--blue);margin:0 0 10px;padding:0;min-height:34px;cursor:pointer}
+.econ-lab output {display:block;line-height:1.65;font-variant-numeric:tabular-nums;background:var(--paper);padding:13px 16px;border-radius:8px}
+.reader .econ-math {background:var(--panel);padding:16px 20px;border-left:3px solid var(--blue);margin:24px 0}
+.econ-math strong {display:block;font-size:1.06em;font-variant-numeric:tabular-nums}
+.econ-math b {color:var(--blue);font-size:.84em}
+.econ-math figcaption {margin-top:6px}
+@media(max-width:520px){.econ-lab svg text{font-size:21px}.econ-lab output{font-size:.94em}}
+
+.reader .econ-definitions {margin:22px 0 30px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:.97em;line-height:1.74}
+.econ-definitions div {padding:17px clamp(14px,4vw,23px);scroll-margin-top:92px}
+.econ-definitions div+div {border-top:1px solid var(--line)}
+.econ-definitions div:focus {outline:2px solid var(--blue);border-radius:8px}
+.econ-definitions dfn {font-style:normal;color:var(--heading-text);font-weight:750;font-size:1.08em}
+.econ-definitions dt::before,.reader .econ-definitions dd b {color:var(--blue);font-size:.83em;font-weight:650;margin-right:.45em}
+.econ-definitions dt::before {content:'정의';background:var(--accent-panel);border-radius:5px;padding:4px 7px;vertical-align:2px}
+.econ-definitions dd {margin:5px 0 0}
+.econ-definitions dd+dd {color:var(--sidebar-text);font-size:.93em;margin-top:9px}
+.econ-index div {display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.econ-index button {font-size:.87em;color:var(--blue);background:var(--accent-panel);border-radius:6px;padding:5px 10px}
+.econ-index button:hover,.econ-results a:hover b {text-decoration:underline}
+.econ-glossary {margin:20px 0 0}
+.econ-glossary input {width:100%;margin:0 0 12px}
+.econ-results {max-height:min(48vh,460px);overflow:auto;line-height:1.6;padding-bottom:12px}
+.econ-results a {font-size:.96em;display:block;color:inherit;text-decoration:none;border-top:1px solid var(--line);padding:12px 6px}
+.econ-results b {font-size:1.06em;display:block;color:var(--blue)}
+.source-reading [lang="en"] {line-height:1.7;letter-spacing:normal;word-break:normal}
+.reader .source-reading p:last-child {font-size:.82em;color:var(--muted)}
