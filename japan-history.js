@@ -1,24 +1,58 @@
 const japanTopics = syllabus.flatMap(unit => unit.topics);
 
-function historyLesson(number, {sections, timeline, references, quiz, quizVersion}) {
-  const [period, title, question] = japanTopics[number - 1];
-  const chapters = sections.map(([heading, text], index) => ({
+function historyLesson(number, {id, sections, timeline, references, quiz, quizVersion}) {
+  const [period, title] = japanTopics[number - 1];
+  const chapters = sections.map(([heading, text]) => ({
     title: heading,
-    html: (index === 0 && !text.includes('class="focus"') ? `<div class="focus"><b>이 강의의 질문</b>${question}</div>` : '') +
-      text.trim().split(/\n\s*\n/).map(block => /^<(figure|h3|div)\b/.test(block)
+    html: text.trim().split(/\n\s*\n/).map(block => /^<(figure|h3|div|dl|details|p|ol|table|ul|blockquote)\b/.test(block)
         ? block
         : `<p>${block.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('')
   }));
   chapters.push({
-    title: '연표로 정리하기',
+    title: '흐름을 짚는 연표',
     html: `<ol class="chronicle">${timeline.map(([date, event, explanation]) =>
       `<li><time>${date}</time><b>${event}</b>${explanation}</li>`).join('')}</ol>`
   });
   return {
-    id: `japan-${number}`, title, period, sections: chapters, quiz, quizVersion,
+    id, title, period, sections: chapters, quiz, quizVersion,
+    mount: mountChronicle,
     references: `<div class="references"><h2>사료와 참고 문헌</h2><ul>${references.map(item =>
       `<li>${item}</li>`).join('')}</ul></div>`
   };
+}
+
+function mountChronicle(article) {
+  const list = article.querySelector('.chronicle');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'chronicle-toggle';
+  toggle.textContent = '날짜 가리고 복습하기';
+  const entries = [...list.querySelectorAll('time')].map(date => {
+    const reveal = document.createElement('button');
+    reveal.type = 'button';
+    const event = date.nextElementSibling.textContent;
+    function showDate(visible) {
+      reveal.textContent = visible ? date.textContent : '날짜 확인';
+      reveal.setAttribute('aria-label', event + ' ' + reveal.textContent);
+      reveal.setAttribute('aria-expanded', String(visible));
+    }
+    reveal.onclick = () => showDate(reveal.getAttribute('aria-expanded') !== 'true');
+    return {date, reveal, showDate};
+  });
+  let reviewing = false;
+  toggle.onclick = () => {
+    reviewing = !reviewing;
+    toggle.textContent = reviewing ? '모든 날짜 보기' : '날짜 가리고 복습하기';
+    for (const {date, reveal, showDate} of entries) {
+      if (reviewing) {
+        showDate(false);
+        date.replaceWith(reveal);
+      } else {
+        reveal.replaceWith(date);
+      }
+    }
+  };
+  list.before(toggle);
 }
 
 function historyTable(caption, headings, rows) {

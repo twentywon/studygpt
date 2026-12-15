@@ -1,4 +1,5 @@
 const sources = {
+  29798: '데이비드 머리, Japan, 1896년 판',
   56089: "폴 라인시, An American Diplomat in China, 1922",
   31043: "존 듀이·앨리스 칩먼 듀이, Letters from China and Japan, 1920",
   65870: "이노우에 주키치, Home Life in Tokyo, 1910",

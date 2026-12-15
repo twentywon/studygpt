@@ -66,7 +66,7 @@ function installCurriculum(target, units, lessons, legacyFirst = false) {
 
 const japan = state.courses[0];
 installCurriculum(japan, syllabus, [
-  firstLesson, secondLesson, ...japanRestoration, ...japanEmpire,
+  ...japanOpening, ...japanRestoration, ...japanEmpire,
   ...japanMassPolitics, ...japanInterwar, ...japanWartime
 ], true);
 const economics = state.courses.find(c => c.title === '경제학원론');
@@ -142,9 +142,9 @@ function route() {
     catalog();
   }
   window.scrollTo(0,0);
-  if (reading && match[3] && current === economics) {
+  if (isPublishedLesson(reading) && match[3]) {
     const term = document.getElementById(match[3]);
-    if (term) focusEconomicsTerm(term);
+    if (term) focusTerm(term);
   }
 }
 window.addEventListener('hashchange',route);
@@ -208,7 +208,7 @@ function coursePage() {
     ${cover ? `<p class="credit">표지 · ${cover[1]} &nbsp; <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/${cover[3]}">${cover[2]} ↗</a></p>` : ''}`;
   $('.back').onclick = $('#brand').onclick;
   $('#first').onclick = () => showDialog('강의 추가');
-  if (course() === economics) economicsGlossary($('.courseHeader'), curriculum.available, state.course);
+  if (curriculum) addCourseGlossary($('.courseHeader'), curriculum.available, state.course);
   document.querySelectorAll('button.lectureRow').forEach(btn=>btn.onclick=()=>select(state.course,btn.dataset.l));
 }
 function chapterLinks(lesson) {
@@ -375,7 +375,7 @@ function switchTab(name) {
       });
       $('.references').id = 'references';
       l.mount?.(article);
-      if (course() === economics) indexEconomicsLesson(article);
+      indexLessonTerms(article);
     }
     if(l.quiz) $('#review').onclick = () => { switchTab('확인 퀴즈'); window.scrollTo(0,0); };
     const updateDone = () => $('#done').innerHTML = icon('check')+(l.done?'학습 완료 취소':'학습 완료');

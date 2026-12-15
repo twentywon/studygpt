@@ -290,7 +290,7 @@ details p{font-size:.95em;margin-top:0}
 .reader .current,.reader .section:hover {border-color:var(--blue);color:var(--blue)}
 .reader main {padding-top:45px}
 .reader .byline {color:var(--blue);font-size:14px;font-weight:550}
-.reader h1 {font:700 48px/1.4 "Noto Serif CJK KR","Nanum Myeongjo",serif;letter-spacing:-.06em;margin:10px 0 22px}
+.reader h1 {word-break:keep-all;text-wrap:balance;font:700 48px/1.4 "Noto Serif CJK KR","Nanum Myeongjo",serif;letter-spacing:-.06em;margin:10px 0 22px}
 .reader article {padding:0;color:var(--body-text);line-height:1.95;letter-spacing:-.012em}
 .reader h2,.reader h3,.reader b,.reader strong {color:var(--heading-text)}
 .reader section,.reader h3,.reader .references {scroll-margin-top:80px}
@@ -336,6 +336,8 @@ details p{font-size:.95em;margin-top:0}
 .chronicle li {position:relative;font-size:.93em;margin-bottom:23px}
 .chronicle li:before {content:"";position:absolute;background:var(--blue);left:-31px;top:10px;width:9px;height:9px;border-radius:50%}
 .chronicle time {display:block;color:var(--blue);font-weight:650}
+.reader .chronicle-toggle,.chronicle button {color:var(--blue);background:var(--accent-panel);font-size:.91em;font-weight:650;border-radius:6px;padding:5px 10px}
+.chronicle button[aria-expanded="true"] {background:none;text-decoration:underline;text-underline-offset:4px}
 .chronicle b {display:block}
 .adjacent-lessons {
   display:flex;
@@ -430,22 +432,22 @@ details p{font-size:.95em;margin-top:0}
 .econ-math figcaption {margin-top:6px}
 @media(max-width:520px){.econ-lab svg text{font-size:21px}.econ-lab output{font-size:.94em}}
 
-.reader .econ-definitions {margin:22px 0 30px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:.97em;line-height:1.74}
-.econ-definitions div {padding:17px clamp(14px,4vw,23px);scroll-margin-top:92px}
-.econ-definitions div+div {border-top:1px solid var(--line)}
-.econ-definitions div:focus {outline:2px solid var(--blue);border-radius:8px}
-.econ-definitions dfn {font-style:normal;color:var(--heading-text);font-weight:750;font-size:1.08em}
-.econ-definitions dt::before,.reader .econ-definitions dd b {color:var(--blue);font-size:.83em;font-weight:650;margin-right:.45em}
-.econ-definitions dt::before {content:'정의';background:var(--accent-panel);border-radius:5px;padding:4px 7px;vertical-align:2px}
-.econ-definitions dd {margin:5px 0 0}
-.econ-definitions dd+dd {color:var(--sidebar-text);font-size:.93em;margin-top:9px}
-.econ-index div {display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.econ-index button {font-size:.87em;color:var(--blue);background:var(--accent-panel);border-radius:6px;padding:5px 10px}
-.econ-index button:hover,.econ-results a:hover b {text-decoration:underline}
-.econ-glossary {margin:20px 0 0}
-.econ-glossary input {width:100%;margin:0 0 12px}
-.econ-results {max-height:min(48vh,460px);overflow:auto;line-height:1.6;padding-bottom:12px}
-.econ-results a {font-size:.96em;display:block;color:inherit;text-decoration:none;border-top:1px solid var(--line);padding:12px 6px}
-.econ-results b {font-size:1.06em;display:block;color:var(--blue)}
+.reader .term-definitions {margin:22px 0 30px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:.97em;line-height:1.74}
+.term-definitions div {padding:17px clamp(14px,4vw,23px);scroll-margin-top:92px}
+.term-definitions div+div {border-top:1px solid var(--line)}
+.term-definitions div:focus {outline:2px solid var(--blue);border-radius:8px}
+.term-definitions dfn {font-style:normal;color:var(--heading-text);font-weight:750;font-size:1.08em}
+.term-definitions dt::before,.reader .term-definitions dd b {color:var(--blue);font-size:.83em;font-weight:650;margin-right:.45em}
+.term-definitions dt::before {content:'정의';background:var(--accent-panel);border-radius:5px;padding:4px 7px;vertical-align:2px}
+.term-definitions dd {margin:5px 0 0}
+.term-definitions dd+dd {color:var(--sidebar-text);font-size:.93em;margin-top:9px}
+.term-index div {display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.term-index button {font-size:.87em;color:var(--blue);background:var(--accent-panel);border-radius:6px;padding:5px 10px}
+.term-index button:hover,.term-results a:hover b {text-decoration:underline}
+.term-glossary {margin:20px 0 0}
+.term-glossary input {width:100%;margin:0 0 12px}
+.term-results {max-height:min(48vh,460px);overflow:auto;line-height:1.6;padding-bottom:12px}
+.term-results a {font-size:.96em;display:block;color:inherit;text-decoration:none;border-top:1px solid var(--line);padding:12px 6px}
+.term-results b {font-size:1.06em;display:block;color:var(--blue)}
 .source-reading [lang="en"] {line-height:1.7;letter-spacing:normal;word-break:normal}
 .reader .source-reading p:last-child {font-size:.82em;color:var(--muted)}
