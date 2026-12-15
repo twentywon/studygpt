@@ -1,4 +1,21 @@
 const sources = {
+  56089: "폴 라인시, An American Diplomat in China, 1922",
+  31043: "존 듀이·앨리스 칩먼 듀이, Letters from China and Japan, 1920",
+  65870: "이노우에 주키치, Home Life in Tokyo, 1910",
+  57247: "존 스튜어트 톰슨, China Revolutionized, 1913",
+  70710: 'J. 모리스, Makers of Japan, 1906',
+  35511: '시드니 굴릭, Working Women of Japan, 1915',
+  65253: '어니스트 클레먼트, A Handbook of Modern Japan, 1913년 개정판',
+  44475: '마리 스톱스, A Journal from Japan, 1910',
+  25258: '레지날드 칸, 「Formosa, de eerste kolonie van Japan」, 1909',
+  69300: '이사벨라 버드 비숍, Korea and Her Neighbors, 1898',
+  72932: '앵거스 해밀턴, Korea, 1904',
+  73071: '조지 T. 래드, In Korea with Marquis Ito, 1908',
+  38508: '페테르 바이, Empires and Emperors of Russia, China, Korea, and Japan, 1906',
+  57861: '줄리언 스트리트, Mysterious Japan, 1921',
+  14613: 'J. W. 로버트슨 스콧, The Foundations of Japan, 1922',
+  69698: '미 육군 군사사센터, The War Against Japan, Pictorial Record, 2006년 판',
+  613: '대일본제국헌법, 1889년 · 영어 번역본',
   43541: "어니스트 사토, A Diplomat in Japan, 런던, 1921",
   60403: 'J. W. Spalding, Japan and Around the World, 뉴욕, 1855',
   13051: 'J. M. W. Silver, Sketches of Japanese Manners and Customs, 런던, 1867',
@@ -10,6 +27,8 @@ const sources = {
   685: 'Manhattan Engineer District, The Atomic Bombings of Hiroshima and Nagasaki, 1946'
 };
 const openStaxHistory = {
+  paris: ["12-1-recovering-from-world-war-i","OpenStax, §12.1"],
+  depression: ["12-3-the-great-depression","OpenStax, §12.3"],
   meiji: ['9-1-the-second-industrial-revolution', 'OpenStax, §9.1'],
   ganghwa: ['9-3-colonial-empires', 'OpenStax, §9.3'],
   mandates: ['12-4-old-empires-and-new-colonies', 'OpenStax, §12.4'],
