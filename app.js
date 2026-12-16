@@ -39,7 +39,8 @@ $('#create').onclick = () => showDialog('강좌 개설');
 const covers = {
   일본근대사: ['japan', '후지산', 'J. W. Spalding, Japan and Around the World (1855)', 60403],
   러시아근대사: ['russia', '모스크바 크렘린', 'Thomas W. Knox, The Boy Travellers in the Russian Empire (1887)', 60086],
-  경제학원론: ['economics', '뉴욕 증권거래소 회의장', 'Henry Clews, Fifty Years in Wall Street (1908)', 70377]
+  경제학원론: ['economics', '뉴욕 증권거래소 회의장', 'Henry Clews, Fifty Years in Wall Street (1908)', 70377],
+  '기술적 특이점': ['singularity', '미국 제퍼슨 연구소의 데이터센터', 'Aileen Devlin, Jefferson Lab (2022) · 퍼블릭 도메인', singularity.coverSource]
 };
 for (const title of Object.keys(covers)) {
   if (!state.courses.some(c => c.title === title)) state.courses.push({title, lessons:[]});
@@ -75,6 +76,8 @@ installCurriculum(economics, economicsSyllabus, [
   economicsFirstLesson, ...economicsChoices, ...economicsMarkets, ...economicsFirms,
   ...economicsIndicators, ...economicsMacro, ...economicsPolicy
 ]);
+const futureCourse = state.courses.find(c => c.title === '기술적 특이점');
+installCurriculum(futureCourse, singularity.units, singularity.lessons);
 
 function totalLessons(c) {
   const curriculum = curricula.get(c);
@@ -111,15 +114,21 @@ function syllabusRows({ units, available }) {
     </div>`).join('');
 }
 
+// The new course may follow personal courses in an existing library.
+function coursePath(c) {
+  return '#course/' + (state.courses[c] === futureCourse ? 'singularity' : c);
+}
+
 function select(c,l) {
-  const target = l === undefined ? '#course/'+c : '#course/'+c+'/'+l;
+  const target = coursePath(c) + (l === undefined ? '' : '/' + l);
   if(location.hash === target) route();
   else location.hash = target;
 }
 
 function route() {
-  const match = location.hash.match(/^#course\/(\d+)(?:\/(\d+)(?:\/term-\d+)?)?$/);
-  const current = match && state.courses[+match[1]];
+  const match = location.hash.match(/^#course\/(\d+|singularity)(?:\/(\d+)(?:\/term-\d+)?)?$/);
+  const index = match && (match[1] === 'singularity' ? state.courses.indexOf(futureCourse) : +match[1]);
+  const current = match && state.courses[index];
   const reading = current && current.lessons[+match[2]];
   $('#shade').click();
   $('aside').replaceChildren();
@@ -129,7 +138,7 @@ function route() {
   if (nav) nav.remove();
   $('#library').innerHTML = icon('layout-grid')+'내 강좌';
   if (current) {
-    state.course = +match[1];
+    state.course = index;
     state.lesson = reading ? +match[2] : 0;
     document.title = current.title + ' · StudyGPT';
     if (reading) {
@@ -195,6 +204,7 @@ function coursePage() {
       <div>총 ${totalLessons(course())}강 · ${curriculum?curriculum.available.length+'강 공개 · ':''} ${lessons.filter(l=>l.done).length}강 완료</div>
       ${cover ? `<div class="art ${cover[0]}"></div>` : ''}
     </div>
+    ${course() === futureCourse ? singularity.overview : ''}
     <div class="listTitle"><h2>강의 목록</h2><button id="first" class="primary">${icon('plus')} 강의 추가</button></div>
     ${curriculum ? syllabusRows(curriculum) : ''}
     ${curriculum && lessons.length > curriculum.available.length ? '<h3>보충 강의</h3>' : ''}
@@ -202,7 +212,7 @@ function coursePage() {
       <b>${label(course(),i)}</b><span>${escapeText(l.title)}</span>
       ${l.done ? icon('circle-check') : icon('chevron-right')}
     </button>`).join('')}${lessons.length ? '' : '<p class="emptyCourse">아직 등록된 강의가 없습니다. 첫 강의를 추가해 보세요.</p>'}
-    ${cover ? `<p class="credit">표지 · ${cover[1]} &nbsp; <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/${cover[3]}">${cover[2]} ↗</a></p>` : ''}`;
+    ${cover ? `<p class="credit">표지 · ${cover[1]} &nbsp; <a target="_blank" rel="noopener" href="${typeof cover[3] === 'number' ? 'https://www.gutenberg.org/ebooks/' + cover[3] : cover[3]}">${cover[2]} ↗</a></p>` : ''}`;
   $('.back').onclick = $('#brand').onclick;
   $('#first').onclick = () => showDialog('강의 추가');
   document.querySelectorAll('button.lectureRow').forEach(btn=>btn.onclick=()=>select(state.course,btn.dataset.l));
@@ -298,7 +308,7 @@ function studyTime(lesson) {
   template.innerHTML = lesson.sections.map(s => s.html).join(' ');
   const content = template.content;
   const lab = content.querySelector('.econ-lab, #production-plot');
-  let activities = lab ? 6 : 0;
+  let activities = lab ? 6 : (lesson.practiceMinutes ?? 0);
   if (content.querySelector('.chronicle')) activities += 2;
   content.querySelectorAll('details').forEach(item => {
     // Transcriptions, optional digressions and solutions are extra reading.
@@ -337,7 +347,7 @@ function adjacentLessons() {
   if (!isPublishedLesson(lesson())) return '';
   const available = curricula.get(course()).available;
   const links = [state.lesson - 1, state.lesson + 1].filter(index => available[index])
-    .map(index => `<a href="#course/${state.course}/${index}">${label(course(),index)} · ${available[index].title}</a>`);
+    .map(index => `<a href="${coursePath(state.course)}/${index}">${label(course(),index)} · ${available[index].title}</a>`);
   return `<div class="adjacent-lessons" role="navigation" aria-label="이전 및 다음 강의">${links.join('')}</div>`;
 }
 
@@ -419,7 +429,7 @@ function quiz(l) {
 }
 function showDialog(action) {
   const dialog = $('dialog');
-  const form = $('form');
+  const form = dialog.querySelector('form');
   const adding = action==='강의 추가';
   form.innerHTML = `<h2>${action}<button type="button" aria-label="닫기">${icon('x')}</button></h2>`;
     form.innerHTML += `<label>${adding?'강의 제목':'강좌 이름'}<input required maxlength="80" name="title" pattern=".*\\S.*" autofocus></label>
@@ -446,7 +456,7 @@ function showDialog(action) {
       save();
       dialog.close();
     };
-  $('form h2 button').onclick = () => dialog.close();
+  form.querySelector('h2 button').onclick = () => dialog.close();
   dialog.showModal();
 }
 route();
