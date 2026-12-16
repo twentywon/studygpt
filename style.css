@@ -222,7 +222,6 @@ header{background:white}
 details{border:1px solid var(--line);border-radius:12px;margin:18px 0;padding:0 18px;background:#fafbfe}
 summary{cursor:pointer;color:#234c9f;font-weight:650;font-size:.94em;padding:14px 0}
 details p{font-size:.95em;margin-top:0}
-.excerpt blockquote{margin-bottom:8px}
 @media(max-width:800px){
   .unit .lectureRow{grid-template-columns:auto 1fr auto;gap:8px 12px;padding:16px}
   .unit .lectureRow span:first-of-type{grid-column:1/-1;grid-row:2}
@@ -306,7 +305,7 @@ details p{font-size:.95em;margin-top:0}
 .reader .focus b {display:block;margin-bottom:5px;color:var(--blue)}
 .reader ol {margin:0;padding-left:1.4em}
 .reader li::marker {color:var(--blue)}
-.reader blockquote,.reader details,.reader .routes,.reader .option,.reader textarea {background:var(--panel);border-color:var(--line)}
+.reader blockquote,.reader details,.reader .routes,.reader .option {background:var(--panel);border-color:var(--line)}
 .reader blockquote {border-left:3px solid var(--blue);word-break:normal}
 .reader summary,.reader .routes span,.reader .active {color:var(--blue)}
 .reader .active {border-color:var(--blue);background:var(--accent-panel)}
@@ -432,22 +431,24 @@ details p{font-size:.95em;margin-top:0}
 .econ-math figcaption {margin-top:6px}
 @media(max-width:520px){.econ-lab svg text{font-size:21px}.econ-lab output{font-size:.94em}}
 
-.reader .term-definitions {margin:22px 0 30px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:.97em;line-height:1.74}
-.term-definitions div {padding:17px clamp(14px,4vw,23px);scroll-margin-top:92px}
-.term-definitions div+div {border-top:1px solid var(--line)}
-.term-definitions div:focus {outline:2px solid var(--blue);border-radius:8px}
-.term-definitions dfn {font-style:normal;color:var(--heading-text);font-weight:750;font-size:1.08em}
-.term-definitions dt::before,.reader .term-definitions dd b {color:var(--blue);font-size:.83em;font-weight:650;margin-right:.45em}
-.term-definitions dt::before {content:'정의';background:var(--accent-panel);border-radius:5px;padding:4px 7px;vertical-align:2px}
-.term-definitions dd {margin:5px 0 0}
-.term-definitions dd+dd {color:var(--sidebar-text);font-size:.93em;margin-top:9px}
-.term-index div {display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.term-index button {font-size:.87em;color:var(--blue);background:var(--accent-panel);border-radius:6px;padding:5px 10px}
-.term-index button:hover,.term-results a:hover b {text-decoration:underline}
-.term-glossary {margin:20px 0 0}
-.term-glossary input {width:100%;margin:0 0 12px}
-.term-results {max-height:min(48vh,460px);overflow:auto;line-height:1.6;padding-bottom:12px}
-.term-results a {font-size:.96em;display:block;color:inherit;text-decoration:none;border-top:1px solid var(--line);padding:12px 6px}
-.term-results b {font-size:1.06em;display:block;color:var(--blue)}
-.source-reading [lang="en"] {line-height:1.7;letter-spacing:normal;word-break:normal}
-.reader .source-reading p:last-child {font-size:.82em;color:var(--muted)}
+.reader .excerpt {margin:26px 0}
+.reader .excerpt blockquote {margin:0;font:inherit;line-height:1.8;color:var(--heading-text)}
+.reader .excerpt figcaption {margin-top:9px;font-size:.85em}
+.reader .excerpt figcaption b {color:var(--heading-text)}
+.reader .original {margin:0 0 8px;padding:0 4px;background:transparent;border:0}
+.reader .original summary {font-size:.8em;padding:9px 0 0;width:fit-content}
+.reader .original p {font-size:.92em;line-height:1.7;letter-spacing:normal;word-break:normal;margin:10px 0}
+.reader .instrument {background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px clamp(16px,4vw,25px);margin:28px 0}
+.reader .instrument figcaption {margin:0 0 12px;font-size:.86em}
+.instrument figcaption span {font-weight:650;color:var(--blue)}
+.instrument figcaption strong {display:block;font-size:1.32em;line-height:1.5;margin:5px 0;color:var(--heading-text)}
+.instrument dl {margin:0;line-height:1.7;font-size:.96em}
+.instrument dl div {display:grid;grid-template-columns:minmax(92px,24%) 1fr;gap:14px;border-top:1px solid var(--line);padding:12px 0}
+.instrument dl div:last-child {padding-bottom:2px}
+.instrument dt {font-weight:650;color:var(--heading-text)}
+.instrument dd {margin:0}
+@media(max-width:560px) {
+  .instrument dl div {display:block}
+  .instrument dt {margin-bottom:3px}
+  .reader .excerpt blockquote {padding:14px 16px}
+}

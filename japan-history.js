@@ -1,10 +1,18 @@
+// A paraphrase of the provisions, kept distinct from direct quotations.
+function instrument(title, context, provisions) {
+  const rows = provisions.map(([label, text]) =>
+    `<div><dt>${label}</dt><dd>${text}</dd></div>`).join('');
+  return `<figure class="instrument"><figcaption><span>주요 내용</span>
+    <strong>${title}</strong>${context}</figcaption><dl>${rows}</dl></figure>`;
+}
+
 const japanTopics = syllabus.flatMap(unit => unit.topics);
 
 function historyLesson(number, {id, sections, timeline, references, quiz, quizVersion}) {
   const [period, title] = japanTopics[number - 1];
   const chapters = sections.map(([heading, text]) => ({
     title: heading,
-    html: text.trim().split(/\n\s*\n/).map(block => /^<(figure|h3|div|dl|details|p|ol|table|ul|blockquote)\b/.test(block)
+    html: text.trim().split(/\n\s*\n/).map(block => /^<(figure|h3|div|details|p|ol|table|ul|blockquote)\b/.test(block)
         ? block
         : `<p>${block.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('')
   }));

@@ -52,7 +52,8 @@ function plate(file, title, id, caption) {
     <figcaption><b>${title}</b> · ${caption}<br>${source(id)}</figcaption></figure>`;
 }
 
-function documentExcerpt(title, passage, translation) {
-  return `<figure class="excerpt"><blockquote>${passage}</blockquote>
-    <figcaption><b>${title}</b><br>${translation}</figcaption></figure>`;
+function documentExcerpt(title, korean, original = '', commentary = '') {
+  const comparison = original ? `<details class="original"><summary>원문 보기</summary><p>${original}</p></details>` : '';
+  return `<figure class="excerpt"><blockquote>${korean}</blockquote>${comparison}
+    <figcaption><b>${title}</b>${commentary ? '<br>' + commentary : ''}</figcaption></figure>`;
 }

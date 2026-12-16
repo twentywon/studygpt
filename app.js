@@ -20,6 +20,7 @@ function notify(message) {
 function save() {
   try { localStorage.setItem(key, JSON.stringify(state, (key,value) => {
     if(!isPublishedLesson(value)) return value;
+    // Preserve notes saved by older versions when updating progress.
     const {id,done,memo,star,answers} = value;
     return {id,done,memo,star,answers};
   })); }
@@ -117,7 +118,7 @@ function select(c,l) {
 }
 
 function route() {
-  const match = location.hash.match(/^#course\/(\d+)(?:\/(\d+)(?:\/(term-\d+))?)?$/);
+  const match = location.hash.match(/^#course\/(\d+)(?:\/(\d+)(?:\/term-\d+)?)?$/);
   const current = match && state.courses[+match[1]];
   const reading = current && current.lessons[+match[2]];
   $('#shade').click();
@@ -142,10 +143,6 @@ function route() {
     catalog();
   }
   window.scrollTo(0,0);
-  if (isPublishedLesson(reading) && match[3]) {
-    const term = document.getElementById(match[3]);
-    if (term) focusTerm(term);
-  }
 }
 window.addEventListener('hashchange',route);
 history.scrollRestoration = 'manual';
@@ -208,7 +205,6 @@ function coursePage() {
     ${cover ? `<p class="credit">표지 · ${cover[1]} &nbsp; <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/${cover[3]}">${cover[2]} ↗</a></p>` : ''}`;
   $('.back').onclick = $('#brand').onclick;
   $('#first').onclick = () => showDialog('강의 추가');
-  if (curriculum) addCourseGlossary($('.courseHeader'), curriculum.available, state.course);
   document.querySelectorAll('button.lectureRow').forEach(btn=>btn.onclick=()=>select(state.course,btn.dataset.l));
 }
 function chapterLinks(lesson) {
@@ -289,12 +285,39 @@ function markSection() {
 }
 window.addEventListener('scroll',markSection,{passive:true});
 
+// Base the estimate on the text a learner sees, plus time to use the
+// graph, try each embedded question and review the timeline.
+function studyTime(lesson) {
+  const charactersPerMinute = 400;
+  if (!isPublishedLesson(lesson)) {
+    const length = lesson.sections.reduce((sum, s) => sum + (s.body || '').length, 0);
+    return Math.ceil(length / charactersPerMinute);
+  }
+
+  const template = document.createElement('template');
+  template.innerHTML = lesson.sections.map(s => s.html).join(' ');
+  const content = template.content;
+  const lab = content.querySelector('.econ-lab, #production-plot');
+  let activities = lab ? 6 : 0;
+  if (content.querySelector('.chronicle')) activities += 2;
+  content.querySelectorAll('details').forEach(item => {
+    // Transcriptions, optional digressions and solutions are extra reading.
+    const question = lab && !item.classList.contains('original') && item.querySelector('summary');
+    if (question) {
+      activities += 1.5;
+      item.replaceWith(question.textContent);
+    } else {
+      item.remove();
+    }
+  });
+  const length = content.textContent.replace(/\s+/g, ' ').trim().length;
+  return Math.ceil(length / charactersPerMinute + activities);
+}
+
 function render() {
   const l = lesson();
   document.title = course().title + ' · StudyGPT';
-  const supplementary = document.createElement('div');
-  if(isPublishedLesson(l)) supplementary.innerHTML = l.sections.map(s=>s.html).join('');
-  const minutes = Math.ceil((supplementary.textContent.length + l.sections.reduce((sum,s)=>sum+(s.body || "").length,0))/400);
+  const minutes = studyTime(l);
   if (isPublishedLesson(l)) {
     $('main').innerHTML = `<div class="byline">${escapeText(course().title)}　 /　 ${label(course(),state.lesson)}${l.period ? `　 ·　 ${formatPeriod(l.period)}` : ''}　 ·　 약 ${minutes}분</div>
       <h1>${l.title}</h1><article></article>`;
@@ -322,8 +345,8 @@ function switchTab(name) {
   tab = name;
   const l = lesson();
   const published = isPublishedLesson(l);
-  const tabs = [['강의 내용','book-open'],['내 메모','notebook-pen']];
-  if(l.quiz) tabs.splice(1,0,['확인 퀴즈','circle-help']);
+  const tabs = [['강의 내용','book-open']];
+  if(l.quiz) tabs.push(['확인 퀴즈','circle-help']);
   $('nav').innerHTML = tabs.map(([label,id])=>`<button class="tab ${label===tab?'selected':''}" data-name="${label}">${icon(id)}${label}</button>`).join('')+
     `<button id="size" title="글자 크기 변경" aria-label="글자 크기 변경">Aa</button>
     ${published ? '<button id="theme" type="button" aria-label="다크 모드"></button>' : ''}
@@ -355,11 +378,7 @@ function switchTab(name) {
   function resize() { article.style.fontSize = [16,18,21][state.size]+'px'; }
   resize();
   $('#size').onclick = () => { state.size=(state.size+1)%3; resize(); save(); };
-  if(tab==='내 메모') {
-    article.innerHTML = '<h2>내 메모</h2><textarea aria-label="내 메모" placeholder="기억하고 싶은 내용을 적어 보세요."></textarea><small>이 브라우저에 자동 저장됩니다.</small>';
-    $('article textarea').value = l.memo || '';
-    $('article textarea').oninput = e => { l.memo=e.target.value; save(); };
-  } else if(tab==='확인 퀴즈') {
+  if(tab==='확인 퀴즈') {
     quiz(l);
   } else {
     article.innerHTML = l.sections.map((s,i)=>`
@@ -375,7 +394,6 @@ function switchTab(name) {
       });
       $('.references').id = 'references';
       l.mount?.(article);
-      indexLessonTerms(article);
     }
     if(l.quiz) $('#review').onclick = () => { switchTab('확인 퀴즈'); window.scrollTo(0,0); };
     const updateDone = () => $('#done').innerHTML = icon('check')+(l.done?'학습 완료 취소':'학습 완료');

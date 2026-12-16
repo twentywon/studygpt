@@ -10,7 +10,7 @@ function economicsLecture(number, sections, graph, references, quiz) {
       title,
       html: body.trim().split(/\n\s*\n/).map(part => {
         const content = part.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-        return /^<(figure|table|div|h3|details|dl)\b/.test(content) ? content : '<p>' + content + '</p>';
+        return /^<(figure|table|div|h3|details)\b/.test(content) ? content : '<p>' + content + '</p>';
       }).join('')
     })),
     mount(article) { mountEconomicsChart(article.querySelector('.econ-lab'), graph); },
@@ -102,8 +102,8 @@ function economicsFigure(file, title, caption, chapter, module) {
     <figcaption><b>${title}</b> · ${caption}<br>${source} · Rice University · ${license}</figcaption></figure>`;
 }
 
-function economicsReading(chapter, module, excerpt) {
+function economicsReading(chapter, module, korean, original) {
   const source = economicsLink('https://github.com/openstax/osbooks-principles-economics-bundle/blob/020e54dbecb376f27b37c3498f9347a45961c11a/modules/' + module + '/index.cnxml', '원문 출처');
-  return `<details class="source-reading"><summary>OpenStax §${chapter} 영어 원문 읽기</summary>
-    <p lang="en">${excerpt}</p><p>OpenStax, Principles of Economics 3e · Rice University · ${source} · ${economicsLink('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}</p></details>`;
+  return documentExcerpt(`OpenStax 《경제학원론》 3판 §${chapter} · 발췌 번역`, korean, original,
+    `OpenStax, Principles of Economics 3e · Rice University · ${source} · ${economicsLink('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}`);
 }

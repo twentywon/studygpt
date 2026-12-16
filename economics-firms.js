@@ -3,22 +3,18 @@ const economicsFirms = [
     ["빵집의 매출에서 빠진 월급", `
 제빵사가 독립해 자기 점포에서 일합니다. 매달 매출 900만 원 중 재료비와 다른 직원의 임금 등 현금 비용이 500만 원입니다. 통장에 남은 400만 원을 모두 창업의 보상으로 보아도 될까요? 이전 직장에서 받던 월급 300만 원과 점포를 남에게 빌려주면 받는 순임대료 150만 원을 함께 떠올려 봅시다.
 
-${termDefinitions([["명시적 비용", "기업이 생산요소를 조달하려고 실제로 대가를 지급하는 비용입니다.", "재료 대금, 지급 임금, 외부 건물 임차료 등이 장부에 남습니다."], ["암묵적 비용", "자신이 가진 자원을 사업에 써서 포기하는 최선의 다른 사용 가치입니다.", "사장이 직접 빵을 구우며 포기한 다른 직장의 급여는 통장에서 빠져나가지 않아도 비용입니다."], ["경제적 이윤", "총수입에서 명시적 비용과 암묵적 비용을 모두 뺀 값입니다.", "0이면 현재 사업에서 자원을 다른 최선의 용도에 썼을 때만큼의 보상을 얻고 있습니다."]])}
-
 <div class="focus"><b>학습 목표</b><ol><li>명시적 비용과 암묵적 비용을 합합니다.</li><li>생산표를 한계비용표로 바꿉니다.</li><li>평균비용의 최저점과 규모의 경제를 구분합니다.</li></ol></div>
 
-두 대안을 동시에 누릴 수 있고 그 밖의 차이는 없다고 가정하면 **경제적 이윤**은 400−300−150으로 월 −50만 원입니다. 자신의 노동과 점포에 지급하지 않은 **암묵적 비용**이 450만 원입니다. 자기 가게에서 일하는 즐거움이 있거나 직장을 구할 수 없다면 판단도 달라집니다. 비교할 대안은 실제로 선택할 수 있어야 합니다.
+재료비와 종업원 임금처럼 실제 대가를 지급하는 **명시적 비용**은 매출에서 이미 뺐습니다. 두 대안을 동시에 누릴 수 있고 그 밖의 차이는 없다고 가정하면 **경제적 이윤**은 400−300−150으로 월 −50만 원입니다. 자신의 노동과 점포에 지급하지 않은 **암묵적 비용**이 450만 원입니다. 자기 가게에서 일하는 즐거움이 있거나 직장을 구할 수 없다면 판단도 달라집니다. 비교할 대안은 실제로 선택할 수 있어야 합니다.
 `],
     ["오븐 한 대와 다섯 사람", `
-${termDefinitions([["생산함수", "주어진 기술로 각각의 투입 조합에서 얻을 수 있는 최대 산출량을 나타내는 관계입니다.", "오븐을 한 대로 고정하고 작업자 수를 달리해 시간당 몇 판까지 구울 수 있는지 기록합니다."], ["한계생산물(MP)", "다른 투입을 고정하고 한 생산요소를 한 단위 더 쓸 때 늘어나는 산출량입니다.", "세 명이 18판, 네 명이 22판을 만든다면 네 번째 사람의 한계생산물은 4판입니다."], ["한계생산 체감", "다른 요소를 고정한 채 한 요소를 계속 늘릴 때 어느 지점부터 그 요소의 한계생산물이 작아지는 현상입니다.", "다음 사람이 2판을 더 구우면 총생산은 늘어도 추가 생산은 4판에서 2판으로 줄었습니다."]])}
-
 생산함수 Q=F(K,L)는 주어진 기술에서 설비 K와 노동 L로 만들 수 있는 최대 산출량을 나타냅니다. 오늘은 오븐을 늘릴 수 없지만 근무 인원은 바꿀 수 있습니다. 이렇게 적어도 한 투입이 고정된 기간을 **단기**라 합니다. 모든 투입을 조정할 수 있는 장기의 달력상 길이는 업종마다 다릅니다.
 
 ${economicsPhoto("econ-3e_07_009.jpg", "조리된 피자와 재료", "반죽, 조리 공간, 노동과 오븐 사용 시간을 각각 어떤 단위로 셀지 먼저 정합니다.", "“Grilled gluten-free BBQ chicken pizza” by Keith McDuffee/Flickr", "m63678", "BY")}
 
 ${economicsTable("오븐 한 대의 하루 생산표", ["사람", "총생산 판", "추가 생산 판", "인당 평균 판"], [["0", "0", "—", "—"], ["1", "4", "4", "4"], ["2", "10", "6", "5"], ["3", "15", "5", "5"], ["4", "18", "3", "4.5"], ["5", "19", "1", "3.8"]])}
 
-두 번째 사람은 계량과 포장을 맡아 첫 사람의 손을 비워 줍니다. 세 번째부터는 오븐이 비기를 기다립니다. 노동을 한 단위 더 쓸 때 늘어나는 산출량인 **한계생산**이 6에서 5, 3, 1로 내려갑니다. 한계생산 체감이 시작되는 세 번째에도 총생산은 10에서 15로 증가합니다. 총생산이 줄려면 한계생산이 음수가 되어야 합니다.
+설비를 그대로 두고 일손을 한 명 늘렸을 때 추가로 나오는 빵의 양이 노동의 **한계생산물(MP)**입니다. 두 번째 사람은 계량과 포장을 맡아 첫 사람의 손을 비워 줍니다. 세 번째부터는 오븐이 비기를 기다립니다. 노동을 한 단위 더 쓸 때 늘어나는 산출량인 **한계생산**이 6에서 5, 3, 1로 내려갑니다. 한계생산 체감이 시작되는 세 번째에도 총생산은 10에서 15로 증가합니다. 총생산이 줄려면 한계생산이 음수가 되어야 합니다.
 
 <h3>평균생산량이 클 때와 가장 많이 생산할 때</h3>
 
@@ -34,8 +30,6 @@ ${economicsTable("오븐 한 대의 하루 생산표", ["사람", "총생산 판
 한 판마다 재료비가 1만 원 더 든다면 방금 구한 수치에 각각 1만 원씩 더합니다. 반면 하루 점포 사용료가 20만 원 오르면 두 구간의 추가 비용은 그대로입니다. 생산량을 늘려도 변하지 않는 비용과 일을 그만두어도 회수하지 못하는 매몰비용은 다릅니다. 생산량에 관계없이 드는 예약료도 마감 전 취소해 환불받을 수 있습니다.
 `],
     ["총비용표를 직접 만들기", `
-${termDefinitions([["고정비용(FC)", "주어진 기간과 설비 범위에서 생산량이 달라져도 변하지 않는 비용입니다.", "하루 조업을 쉬어도 계약상 내야 하는 점포 임대료가 해당합니다."], ["가변비용(VC)", "산출량에 따라 달라지는 생산비입니다.", "밀가루 비용은 생산량에 따라 변합니다. 두 배로 생산할 때 꼭 두 배로 늘어야 하는 것은 아닙니다."]])}
-
 이제 주문 단위로 시간을 빌릴 수 있는 다른 주방을 생각합니다. 만 원 단위 비용을 C(Q)=20+Q+Q²으로 둡니다. 문을 열어 놓기만 해도 드는 20은 **고정비용**이고 Q+Q²은 **가변비용**입니다. 생산하지 않는 날에는 총비용이 20이어도 판당 평균은 0으로 나눌 수 없어 정의되지 않습니다.
 
 ${economicsFigure("econ-fig-7.3-62.jpg", "미용실의 총비용곡선", "세로축과 만나는 곳의 높이 160달러는 손님이 한 명도 오지 않을 때의 비용입니다. 빵집과 다른 단위를 씁니다.", "7.3", "m63679")}
@@ -51,8 +45,6 @@ ${economicsTable("주문 주방의 비용, 만 원", ["판", "총비용", "가�
 한계비용을 연속적인 변화율로 구하면 C′(Q)=1+2Q입니다. 반면 마지막 한 판을 통째로 추가한 비용은 C(Q)−C(Q−1)=2Q입니다. 다섯 판에서 각각 11과 10이 나옵니다. 그래프는 정수 주문 사이를 선으로 이어 마지막 한 판의 비용을 표시했습니다. 미분값과 표가 다를 때는 어느 구간을 잰 값인지 살펴야 합니다.
 `],
     ["평균은 마지막 값에 끌린다", `
-${termDefinitions([["평균총비용(ATC)", "총비용을 생산량으로 나눈 단위당 비용입니다.", "열 판에 든 총비용 8만 원을 나누면 판당 8천 원입니다. 열한 번째 판의 원가는 따로 계산합니다."]])}
-
 ${economicsFigure("econ-fig-7.3-63.jpg", "미용실의 평균비용과 한계비용", "위쪽 ATC와 아래쪽 AVC 사이의 차이가 손님 한 명당 고정비입니다. MC는 두 개의 최저점 부근을 차례로 통과합니다.", "7.3", "m63679")}
 
 먼저 수량 60에서 AVC와 MC가 만나는 높이 약 4달러를 찾아보세요. 여기에서 오른쪽으로 조금 더 가면 MC가 AVC보다는 높고 ATC보다는 낮은 구간이 있습니다. 이때 평균가변비용은 올라가는데 평균총비용은 내려갑니다. 인건비 부담이 더 늘어나는 속도보다 고정비를 더 많은 고객이 나눠 부담하면서 줄어드는 속도가 빠르기 때문입니다.
@@ -64,8 +56,6 @@ ${economicsFigure("econ-fig-7.3-63.jpg", "미용실의 평균비용과 한계비
 <details><summary>연속 생산을 허용하면 평균총비용이 가장 작은 지점은?</summary><p>20/Q + 1 + Q와 1 + 2Q를 같게 두면 Q²=20입니다. 약 4.47판입니다. 정수만 허용하면 4와 5를 대입해 둘 다 10임을 확인합니다.</p></details>
 `],
     ["장기의 공장 크기", `
-${termDefinitions([["규모의 경제", "모든 투입을 조정할 수 있는 장기에 생산량이 커지면서 장기평균비용이 하락하는 현상입니다.", "큰 공장에서 분업을 도입해 단위당 비용이 낮아지는 경우입니다."]])}
-
 작은 점포의 비용이 20+6Q이고 큰 점포의 비용이 80+3Q라면 하루 20판에서 두 비용이 140으로 같습니다. 열 판이면 작은 점포가 30을 절약하고 서른 판이면 큰 점포가 30을 절약합니다. 각 수량에서 가능한 설비 중 평균비용이 가장 낮은 것을 고르면 **장기평균비용**을 얻습니다.
 
 ${economicsFigure("econ-fig-7.5-65.jpg", "다섯 설비에서 선택한 장기평균비용", "보라색 SRAC는 설비 규모를 이미 정한 뒤의 선택입니다. 파란 LRAC는 설비를 새로 정할 수 있을 때 가능한 가장 낮은 평균비용입니다.", "7.5", "m63682")}
@@ -86,8 +76,6 @@ ${economicsPhoto("econ-3e_07_010.jpg", "두 사람이 함께 수행하는 목재
 장기평균비용이 생산 규모와 함께 내려가면 규모의 경제가 있습니다. 설비를 나누어 쓸 수 없거나 전문 공정을 두는 이익이 그 이유가 될 수 있습니다. 규모가 더 커지면 정보 전달이 느려지고 관리가 어려워 평균비용이 오르는 규모의 불경제도 가능합니다. 오븐을 고정하고 일손만 늘렸을 때 생긴 체감과는 관찰 조건이 다릅니다.
 `],
     ["두 가지 제품을 함께 만들면", `
-${termDefinitions([["범위의 경제", "여러 제품을 함께 생산하는 총비용이 각 제품을 따로 같은 양만큼 생산한 비용의 합보다 작은 경우입니다.", "빵과 케이크가 같은 냉장고와 운송망을 공유해 비용이 절약될 수 있습니다."]])}
-
 빵만 만들 때 최소비용이 70이고 쿠키만 만들 때 50인데 공동 생산비가 100이라면 20을 아낍니다. 같은 배송망을 쓰거나 반죽 준비 설비를 공유할 수 있기 때문입니다. 한 품목 수량을 늘릴 때와 구별해 **범위의 경제**라 부릅니다. 알레르기 성분을 분리하기 위해 세척 시간이 많이 들면 반대 결과도 나옵니다.
 `],
     ["제조 실습 · 자동화 기계를 살 것인가", `
@@ -121,10 +109,10 @@ ${economicsTable("주문 불확실성을 반영한 설비 선택, 단위 만 원
 
 주문 확률이 절반이고 계약을 미룰 수 있다면 적은 날에는 20, 많은 날에는 50을 지출합니다. 평균은 35이므로 처음부터 큰 설비를 택하는 41에 비해 6을 절약합니다. 계약을 늦게 맺는 대가로 매번 4를 더 내면 기다릴 가치가 있고 8을 더 내면 그렇지 않습니다. 8강에서 상태를 먼저 알 때 선택이 달라져 정보에 가치가 생겼던 원리가 설비 결정에도 적용됩니다.
 `],
-    ["원서 읽기 · 새 기술과 공장의 적정 크기", `
+    ["사례 읽기 · 새 기술과 공장의 적정 크기", `
 교재는 발전 설비와 타이어 공장의 예를 통해 자동화가 항상 더 큰 공장을 요구하는 것은 아니라는 점을 보여 줍니다. 특정한 시기와 방식에서 생산 단가를 낮추려면 필요했던 최소 생산규모가 다른 기술을 도입하면서 줄어들 수 있습니다.
 
-${economicsReading("7.5", "m63682", "However, new production technologies do not inevitably lead to a greater average size for firms. For example, in recent years some new technologies for generating electricity on a smaller scale have appeared. The traditional coal-burning electricity plants needed to produce 300 to 600 megawatts of power to exploit economies of scale fully. However, high-efficiency turbines to produce electricity from burning natural gas can produce electricity at a competitive price while producing a smaller quantity of 100 megawatts or less. These new technologies create the possibility for smaller companies or plants to generate electricity as efficiently as large ones. Another example of a technology-driven shift to smaller plants may be taking place in the tire industry. A traditional mid-size tire plant produces about six million tires per year. However, in 2000, the Italian company Pirelli introduced a new tire factory that uses many robots. The Pirelli tire plant produced only about one million tires per year, but did so at a lower average cost than a traditional mid-sized tire plant.")}
+${economicsReading("7.5", "m63682", "“전통적인 석탄 화력발전소는 규모의 경제를 충분히 누리려면 300~600메가와트의 발전 규모가 필요했다. 그러나 천연가스를 태워 전기를 생산하는 고효율 터빈은 100메가와트 이하의 작은 규모로도 경쟁력 있는 가격에 전기를 생산할 수 있다.”", "However, new production technologies do not inevitably lead to a greater average size for firms. For example, in recent years some new technologies for generating electricity on a smaller scale have appeared. The traditional coal-burning electricity plants needed to produce 300 to 600 megawatts of power to exploit economies of scale fully. However, high-efficiency turbines to produce electricity from burning natural gas can produce electricity at a competitive price while producing a smaller quantity of 100 megawatts or less. These new technologies create the possibility for smaller companies or plants to generate electricity as efficiently as large ones. Another example of a technology-driven shift to smaller plants may be taking place in the tire industry. A traditional mid-size tire plant produces about six million tires per year. However, in 2000, the Italian company Pirelli introduced a new tire factory that uses many robots. The Pirelli tire plant produced only about one million tires per year, but did so at a lower average cost than a traditional mid-sized tire plant.")}
 
 본문의 발전 용량은 설비가 낼 수 있는 전력의 크기입니다. 연간 발전량을 구하려면 실제 운영 시간과 가동률도 필요합니다. 용량이 작은 설비가 지역 수요에 맞게 자주 가동되고 먼 송전망이 덜 필요하다면 큰 설비와의 비용 차이가 줄어들 수 있습니다. 반대로 연료를 더 비싸게 사야 하거나 정비 인력을 따로 고용하면 불리해집니다. 단일 장비의 가격과 전력 한 단위의 총비용을 구분합니다.
 
@@ -155,14 +143,10 @@ ${economicsReading("7.5", "m63682", "However, new production technologies do not
     ["오늘도 적자라는데 문을 여는 이유", `
 어제 구한 주방의 하루 비용은 20+Q+Q²만 원입니다. 계약 때문에 앞으로 한 달 동안은 쉬는 날에도 20만 원을 냅니다. 오늘 도매상은 한 판에 7만 원을 제시했습니다. 가장 낮은 판당 총비용도 10만 원이었습니다. 점장은 차라리 문을 닫자고 하고 제빵사는 세 판만 굽자고 합니다.
 
-${termDefinitions([["단기와 장기", "단기는 적어도 한 생산요소가 고정된 기간이고 장기는 모든 요소의 투입량을 바꿀 수 있는 기간입니다.", "빵집 임대차와 공장 건설에 필요한 시간이 달라 업종마다 장기의 길이도 다릅니다."]])}
-
 <div class="focus"><b>학습 목표</b><ol><li>한계수입과 한계비용으로 최선의 생산량을 찾습니다.</li><li>단기 조업중단과 장기 퇴출의 기준을 비교합니다.</li><li>기업의 공급을 모아 산업의 변화를 설명합니다.</li></ol></div>
 `],
     ["가격을 받아들이는 기업", `
-${termDefinitions([["완전경쟁시장", "다수의 구매자와 판매자가 동질적인 상품을 거래하고 정보 접근과 진입·퇴출이 자유로우며 개별 참여자가 가격을 주어진 것으로 받아들이는 시장 모형입니다.", "한 농가의 판매량 변화가 시장가격에 미치는 영향을 무시할 만큼 작은 경우에 근사할 수 있습니다."], ["가격수용자", "스스로 시장가격을 바꿀 수 없어 그 가격에 맞추어 수량을 선택하는 거래자입니다.", "시장가격에서 원하는 만큼 판매할 수 있는 소규모 기업의 개별 수요곡선은 수평입니다."]])}
-
-**완전경쟁**은 같은 품질의 물건을 사고파는 사람이 충분히 많고 필요한 가격 정보에 접근할 수 있으며 장기에는 진입과 퇴출이 자유로운 기준 모형입니다. 작은 빵집 하나가 주문을 더 받아도 시장가격이 그대로라고 둡니다. 시장 전체로 보면 가격이 낮아져야 수요량이 늘지만 한 가게는 현재 가격에서 자기 생산 규모만큼 팔 수 있습니다.
+**완전경쟁시장**은 같은 품질의 물건을 사고파는 사람이 충분히 많고 필요한 가격 정보에 접근할 수 있으며 장기에는 진입과 퇴출이 자유로운 기준 모형입니다. 작은 빵집 하나가 주문을 더 받아도 시장가격이 그대로라고 둡니다. 시장가격을 주어진 조건으로 받아들이는 이 빵집은 **가격수용자**입니다. 시장 전체로 보면 가격이 낮아져야 수요량이 늘지만 한 가게는 현재 가격에서 자기 생산 규모만큼 팔 수 있습니다.
 
 ${economicsPhoto("econ-3e_C08_000.jpg", "대두 재배지에서 작물을 살피는 농업인과 전문가", "한 농가가 수확량을 늘리는 경우와 여러 농가가 동시에 풍작을 맞는 경우에 시장가격이 어떻게 달라질지 비교해 봅시다.", "“Agronomist &amp; Farmer Inspecting Weeds” by United Soybean Board/Flickr", "m63797", "BY")}
 
@@ -175,11 +159,9 @@ ${economicsFigure("econ-fig-8.2-68.jpg", "라즈베리를 재배하는 한 농�
 가로축 80의 왼쪽에 있는 모든 점의 매출이 높은 것은 아닙니다. 한계수입이 한계비용보다 크다는 말은 지금보다 늘리는 방향이 유리하다는 뜻입니다. 이 점에서 이미 발생한 비용을 충분히 회수했는지를 알려면 이 농장의 평균총비용이나 총비용을 추가로 구해야 합니다. 그림에 주어지지 않은 정보도 구분해 읽습니다.
 `],
     ["세 판을 굽는 날의 장부", `
-${termDefinitions([["한계수입(MR)", "판매량을 한 단위 늘릴 때 총수입이 변하는 금액입니다.", "시장가격이 고정된 기업은 다른 물량의 판매가가 변하지 않아 한계수입이 가격과 같습니다."], ["이윤극대화 산출량", "가능한 수량 중 총수입과 총비용의 차이가 가장 큰 수량입니다.", "손실만 예상되더라도 조업을 멈추는 대안까지 넣고 손실이 가장 작은 지점을 찾습니다."]])}
-
 ${economicsTable("한 판 7만 원, 금액은 만 원", ["판", "매출", "가변비용", "고정비용", "이윤"], [["0", "0", "0", "20", "−20"], ["1", "7", "2", "20", "−15"], ["2", "14", "6", "20", "−12"], ["3", "21", "12", "20", "−11"], ["4", "28", "20", "20", "−12"], ["5", "35", "30", "20", "−15"]])}
 
-세 판을 구우면 21을 받아 12의 추가 지출을 하고 9가 남습니다. 피할 수 없는 임차료의 일부라도 냅니다. 문을 닫으면 20을 전부 잃습니다. 오늘의 최선인 세 판은 기업이 돈을 벌었다는 뜻과 다릅니다. 가능한 행동 중 손실이 가장 작은 행동입니다.
+세 판을 구우면 21을 받아 12의 추가 지출을 하고 9가 남습니다. 피할 수 없는 임차료의 일부라도 냅니다. 문을 닫으면 20을 전부 잃습니다. 오늘의 최선인 세 판은 기업이 돈을 벌었다는 뜻과 다릅니다. 가능한 행동 중 손실이 가장 작은 행동입니다. 생산을 아예 하지 않는 선택까지 포함해 총수입에서 총비용을 뺀 값이 가장 커지는 수량이 **이윤극대화 산출량**입니다.
 
 <figure class="econ-math"><b>이윤 최대화</b><strong>π(Q) = PQ − C(Q)</strong><figcaption>생산을 한 단위 더 할 때 변화는 P − [C(Q+1) − C(Q)]입니다.</figcaption></figure>
 
@@ -188,13 +170,11 @@ ${economicsTable("한 판 7만 원, 금액은 만 원", ["판", "매출", "가�
 이 그래프의 매끄러운 선은 생산량을 쪼갤 수 있는 경우입니다. 점은 정수 주문만 받을 때 가장 유리한 양을 표시합니다. 가격 8에서는 네 번째 판을 만드는 추가 비용이 정확히 8입니다. 세 판과 네 판을 생산한 이윤이 같습니다. 정수 문제에서는 마지막으로 받은 주문과 처음 거절한 주문의 비용 사이에 가격이 놓이는지 확인합니다.
 `],
     ["조업중단점과 손익분기점", `
-${termDefinitions([["평균가변비용(AVC)", "가변비용을 산출량으로 나눈 값입니다.", "매출이 같은 수량의 가변비용을 넘어서면 남는 금액을 일부 고정비에 보탤 수 있습니다."], ["조업중단점", "표준 경쟁 모형에서 단기 생산과 일시적 중단의 이윤이 같아지는 최저 평균가변비용 수준입니다.", "피할 수 없는 고정비만 있는 경우 이보다 낮은 가격에서는 생산할수록 손실이 커집니다."], ["손익분기점", "총수입과 총비용이 같아 이윤이 0인 지점입니다.", "가격수용 기업의 최적 선택에서 경제적 손익분기 가격은 평균총비용의 최솟값입니다."]])}
-
-생산 시 이윤 PQ−VC−F와 휴업 시 이윤 −F를 비교하면 공통인 F가 사라집니다. 가변비용을 충당할 수 있는 생산량이 하나라도 있으면 그중 최선을 찾습니다. 모든 양에서 가격이 **평균가변비용**보다 낮으면 쉽니다. 평균가변비용 최저값에서 정확히 같으면 생산과 휴업 사이에 무차별합니다.
+생산 시 이윤 PQ−VC−F와 휴업 시 이윤 −F를 비교하면 공통인 F가 사라집니다. 가변비용을 충당할 수 있는 생산량이 하나라도 있으면 그중 최선을 찾습니다. 모든 양에서 가격이 **평균가변비용**보다 낮으면 쉽니다. 평균가변비용 최저값에서 정확히 같으면 생산과 휴업 사이에 무차별합니다. 생산과 휴업의 손익이 같아지는 이 경계가 **조업중단점**입니다.
 
 ${economicsTable("정수 생산량을 가정한 주방의 가격대", ["가격", "최선의 결정", "경제적 이윤"], [["2 미만", "휴업", "−20"], ["2", "0판 또는 1판", "−20"], ["2 초과 10 미만", "생산", "음수"], ["10", "4판 또는 5판", "0"], ["10 초과", "생산", "양수"]])}
 
-최저 **평균총비용**은 고정비까지 모두 회수하는 손익분기 가격입니다. 고정 임차료 대신 문을 여는 날에만 내는 청소비가 10 추가된다면 어떻게 될까요? 세 판에서 남던 9로는 청소비를 감당하지 못합니다. 생산량과 무관한 액수라도 휴업으로 피할 수 있으면 비교에 포함합니다.
+최저 **평균총비용**은 고정비까지 모두 회수하는 가격입니다. 이 가격에서 생산하면 경제적 이윤이 0이 되는 **손익분기점**에 도달합니다. 고정 임차료 대신 문을 여는 날에만 내는 청소비가 10 추가된다면 어떻게 될까요? 세 판에서 남던 9로는 청소비를 감당하지 못합니다. 생산량과 무관한 액수라도 휴업으로 피할 수 있으면 비교에 포함합니다.
 
 ${economicsFigure("econ-fig-8.2-72.jpg", "조업중단점과 손익분기점 사이", "아래 점은 AVC의 최저점, 위 점은 평균총비용 AC의 최저점입니다. 가격별 선택량은 상승하는 MC 위에서 찾습니다.", "8.2", "m63906")}
 
@@ -205,9 +185,7 @@ ${economicsFigure("econ-fig-8.2-72.jpg", "조업중단점과 손익분기점 사
 세 판을 구운 빵집에서 평균총비용은 32/3이고 평균가변비용은 4입니다. 높이가 32/3−7이고 밑변이 3인 직사각형의 넓이는 11입니다. 손익계산서에 쓴 하루 손실과 같습니다. 가격선과 평균가변비용 사이의 직사각형은 (7−4)×3=9입니다. 고정비 20 중 오늘 회수할 수 있는 부분입니다. 두 직사각형을 합치면 20이 되어 누락된 금액이 없는지 확인할 수 있습니다.
 `],
     ["개별 공급에서 시장 공급으로", `
-${termDefinitions([["시장공급곡선", "각 가격에서 시장에 참여하는 기업들의 공급량을 합해 가격과 대응시킨 곡선입니다.", "가격 5에서 두 곳이 12개와 8개를 내놓으면 그 가격의 시장공급량은 20개입니다."]])}
-
-기업이 수량을 연속적으로 조정할 때 양의 생산량에서 한계비용은 1+2Q입니다. 가격을 7로 주면 Q=3입니다. 똑같은 기업 백 곳이 있다면 전체 공급량은 300입니다. 한 기업의 공급곡선은 보통 평균가변비용의 최저점 위에 있는 상승하는 한계비용 부분입니다. 한계비용이 내려가는 구간의 교점은 양옆의 이윤이 더 큰 지점일 수도 있습니다.
+기업이 수량을 연속적으로 조정할 때 양의 생산량에서 한계비용은 1+2Q입니다. 가격을 7로 주면 Q=3입니다. 똑같은 기업 백 곳이 있다면 전체 공급량은 300입니다. 각 가격에서 개별 기업의 공급량을 모두 더하면 **시장공급곡선**을 그릴 수 있습니다. 한 기업의 공급곡선은 보통 평균가변비용의 최저점 위에 있는 상승하는 한계비용 부분입니다. 한계비용이 내려가는 구간의 교점은 양옆의 이윤이 더 큰 지점일 수도 있습니다.
 
 <details><summary>시장수요가 650−50P이고 같은 기업이 백 곳이라면 균형은?</summary><p>가격이 1보다 높을 때 총공급은 100×(P−1)/2입니다. 두 식을 같게 놓으면 650−50P=50P−50이므로 P=7, Q=300입니다. 개별 기업의 가격 수용과 시장의 가격 결정을 구분합니다.</p></details>
 `],
@@ -221,8 +199,6 @@ ${economicsTable("수요 증가 이후 서로 다른 시점", ["시점", "업체
 직전의 100곳은 이미 영업 중이며 임차료를 피할 수 없는 상태였습니다. 직전에도 자유롭게 퇴출할 수 있었다면 음의 경제적 이윤이 지속되는 설정 자체를 재검토해야 합니다. 시작 상태가 단기인지 장기인지 구분해야 어느 가격을 기준으로 회복을 말할지 정할 수 있습니다.
 `],
     ["계약이 끝나는 날", `
-${termDefinitions([["퇴출", "계약과 설비까지 조정할 수 있는 기간에 해당 시장에서 생산 활동을 끝내는 결정입니다.", "며칠 영업을 쉬면서 임대차를 유지하는 일시적 조업중단과 구별합니다."]])}
-
 한 달 뒤 계약을 갱신하지 않으면 임차료도 피할 수 있습니다. 앞으로도 가격이 계속 7일 것으로 믿고 이동 비용이 없다면 장기에 떠나는 편이 좋습니다. 일부가 떠나 시장공급이 줄면 같은 수요에서 가격이 올라 남은 기업의 손실이 줄어듭니다. 높은 가격에 이윤이 생기는 시장에는 반대로 업체가 들어옵니다.
 
 <figure class="journey"><div>기존 기업의 판매가격 상승</div><span aria-hidden="true">→</span><div>경제적 이윤 발생</div><span aria-hidden="true">→</span><div>추가 진입과 공급 증가</div><span aria-hidden="true">→</span><div>이윤 축소</div><figcaption>진입이 쉬운 산업에서 수요가 늘었을 때</figcaption></figure>
@@ -269,10 +245,10 @@ ${economicsTable("별개로 검토한 두 제도, 열 농가가 남아 있는 �
 
 한 지역의 등록 농가 수가 줄었다고 해도 밭이 사라졌는지, 옆 농가가 밭을 빌려 경영면적만 늘었는지, 같은 농가가 법인을 합쳐 등록을 하나로 했는지는 알 수 없습니다. 정부의 등록 단위, 작물을 정하는 경영 단위, 실제 경작의 공간 단위가 다릅니다. 신고 건수와 함께 경작면적, 출하량, 공동 선별장의 이용 기록을 대조해야 합니다.
 `],
-    ["원서 읽기 · 새 업체가 들어온 뒤 가격이 원래대로 돌아가는 조건", `
+    ["사례 읽기 · 새 업체가 들어온 뒤 가격이 원래대로 돌아가는 조건", `
 교재의 constant-cost industry는 산업 전체의 생산이 커져도 기업이 마주하는 장기 비용 조건이 변하지 않는 **비용불변산업**입니다. 수요 증가로 가격이 오르면 이윤이 발생하고 새로운 기업이 진입합니다. 물량이 충분히 늘어나면 장기가격은 처음 수준으로 되돌아옵니다.
 
-${economicsReading("8.3", "m63836", "For a constant-cost industry, whenever there is an increase in market demand and price, then the supply curve shifts to the right with new firms’ entry and stops at the point where the new long-run equilibrium intersects at the same market price as before. This is the case of constant returns to scale, which we discussed earlier in the chapter on Production, Costs, and Industry Structure. However, why will costs remain the same? In this type of industry, the supply curve is very elastic. Firms can easily supply any quantity that consumers demand. In addition, there is a perfectly elastic supply of inputs—firms can easily increase their demand for employees, for example, with no increase to wages. Tying in to our Bring it Home discussion, an increased demand for ethanol in recent years has caused the demand for corn to increase. Consequently, many farmers switched from growing wheat to growing corn. Agricultural markets are generally good examples of constant-cost industries.")}
+${economicsReading("8.3", "m63836", "“비용이 일정한 산업에서는 시장 수요와 가격이 오르면 새 기업이 진입해 공급곡선이 오른쪽으로 이동한다. 새 장기 균형에서 시장가격이 이전과 같아지는 지점에서 이 이동이 멈춘다.”", "For a constant-cost industry, whenever there is an increase in market demand and price, then the supply curve shifts to the right with new firms’ entry and stops at the point where the new long-run equilibrium intersects at the same market price as before. This is the case of constant returns to scale, which we discussed earlier in the chapter on Production, Costs, and Industry Structure. However, why will costs remain the same? In this type of industry, the supply curve is very elastic. Firms can easily supply any quantity that consumers demand. In addition, there is a perfectly elastic supply of inputs—firms can easily increase their demand for employees, for example, with no increase to wages. Tying in to our Bring it Home discussion, an increased demand for ethanol in recent years has caused the demand for corn to increase. Consequently, many farmers switched from growing wheat to growing corn. Agricultural markets are generally good examples of constant-cost industries.")}
 
 이 결론은 같은 설비와 숙련을 가진 공급자가 더 들어올 수 있고, 늘어난 기업들이 동시에 인력을 구해도 시간당 임금이 오르지 않는다는 전제에 기대고 있습니다. 한 가게의 생산량을 두 배로 늘리는 문제와 지역의 모든 가게 수가 두 배가 되는 문제는 다릅니다. 한 가게 안의 작업 기술이 그대로여도 지역의 점포 임대료는 오를 수 있습니다. 교재에 나온 농업 사례도 사용 가능한 농지의 질과 작물 전환 비용이 비슷한 범위에서 검토해야 합니다.
 
@@ -306,13 +282,9 @@ ${economicsReading("8.3", "m63836", "For a constant-cost industry, whenever ther
     ["옆자리 승객의 표 값", `
 같은 날 같은 열차에 탄 두 사람이 다른 금액을 냈습니다. 출발 두 달 전에 산 환불 불가 표와 당일에도 바꿀 수 있는 표입니다. 철도회사가 승객을 한 명 더 태울 때 드는 비용과 승객에게 받을 수 있는 돈을 구분하면 왜 이런 표를 함께 파는지 알 수 있습니다.
 
-${termDefinitions([["시장지배력", "판매량 감소 등을 감수하면서 한계비용을 웃도는 가격을 지속적으로 유지할 수 있는 능력입니다.", "요금을 조금만 높여도 모두 다른 교통편으로 옮긴다면 이 힘은 약합니다."]])}
-
 <div class="focus"><b>학습 목표</b><ol><li>독점기업의 한계수입을 도출합니다.</li><li>수량을 정한 뒤 수요에서 가격을 읽습니다.</li><li>가격차별과 자연독점 규제를 후생 기준으로 평가합니다.</li></ol></div>
 `],
     ["시장의 경계를 어디에 그을까", `
-${termDefinitions([["독점", "관련 시장에 가까운 대체재가 없는 상품을 단일 공급자가 판매하고 진입장벽 때문에 그러한 지위가 유지되는 시장 구조입니다.", "노선의 대체 범위를 어떻게 정하느냐에 따라 한 철도 사업자가 직면하는 경쟁의 정도가 달라집니다."], ["진입장벽", "새로운 공급자의 시장 참여를 어렵게 하여 기존 기업의 경쟁 압력을 줄이는 요인입니다.", "독점 사업권, 필수 설비 접근 제한, 큰 매몰비용 등이 진입에 영향을 줍니다."]])}
-
 한 구간에 열차를 운행하는 회사가 하나뿐이라 해도 고속버스, 승용차, 화상 회의로 바꿀 수 있다면 마음대로 가격을 올리기 어렵습니다. **시장지배력**은 비용보다 높은 가격을 유지할 수 있는 힘입니다. 어떤 고객이 어느 거리에서 얼마나 빨리 대안을 구할 수 있는지로 시장 범위를 검토합니다.
 
 ${economicsPhoto("econ-_C11_000.jpg", "브리즈번의 대규모 터미널을 상공에서 본 모습", "부두, 저장 시설, 연결망을 새로 마련하는 비용과 기존 시설에 접근할 조건은 신규 사업자의 진입에 영향을 미칩니다.", "“Aerial view of Kinder Morgan Brisbane Terminal” by Chiara Coetzee/Flickr", "m63886", "PD")}
@@ -320,18 +292,14 @@ ${economicsPhoto("econ-_C11_000.jpg", "브리즈번의 대규모 터미널을 �
 법률상 독점권, 핵심 부지의 소유, 대규모 고정비, 이용자가 모일수록 사용 가치가 커지는 네트워크 효과는 서로 다른 진입장벽입니다. 특허는 기술 공개와 발명 유인을 위한 기간 제한 권리입니다. 모든 산업에서 경쟁자가 적다는 사실만으로 같은 처방을 내릴 수는 없습니다.
 `],
     ["한 장 더 팔면 나머지도 싸진다", `
-${termDefinitions([["단일가격 독점", "모든 구매자에게 같은 상품의 각 단위를 동일한 가격으로 판매하는 독점입니다.", "추가 판매를 위해 가격을 내리면 먼저 팔 수 있었던 수량에도 인하된 가격을 적용합니다."]])}
-
-전 좌석에 같은 가격을 받는 열차의 수요가격을 P=12−0.2Q만 원으로 둡니다. 스무 석을 팔려면 8만 원이고 스물한 석을 팔려면 7.8만 원입니다. 마지막 표에서 7.8만 원이 들어오지만 먼저 팔 수 있었던 스무 장에서도 각각 0.2만 원을 덜 받습니다. 추가 수입은 3.8만 원입니다.
+한 회사만 운행하는 열차에서 모든 승객에게 같은 요금을 받는 **단일가격 독점**을 생각합시다. 이 열차의 수요가격을 P=12−0.2Q만 원으로 둡니다. 스무 석을 팔려면 8만 원이고 스물한 석을 팔려면 7.8만 원입니다. 마지막 표에서 7.8만 원이 들어오지만 먼저 팔 수 있었던 스무 장에서도 각각 0.2만 원을 덜 받습니다. 추가 수입은 3.8만 원입니다.
 
 ${economicsTable("모든 표에 같은 가격 적용, 만 원", ["좌석", "요금", "총수입", "직전 한 석의 추가 수입"], [["19", "8.2", "155.8", "4.6"], ["20", "8", "160", "4.2"], ["21", "7.8", "163.8", "3.8"], ["22", "7.6", "167.2", "3.4"]])}
 
 <figure class="econ-math"><b>연속적인 판매량으로 본 한계수입</b><strong>TR = 12Q − 0.2Q², MR = 12 − 0.4Q</strong><figcaption>수요가 직선이면 한계수입은 세로 절편이 같고 기울기 크기가 두 배입니다.</figcaption></figure>
 `],
     ["교점의 높이가 가격은 아니다", `
-${termDefinitions([["러너 지수", "판매가격에서 한계비용을 뺀 차액을 판매가격으로 나눈 값입니다.", "가격이 100이고 한계비용이 60이면 0.4입니다. 고정비까지 고려한 순이익률은 다를 수 있습니다."]])}
-
-승객 한 명의 추가 비용이 4만 원이고 빈자리가 충분하면 12−0.4Q=4에서 Q=20입니다. 여기서 한계수입의 높이 4에 표를 팔면 40명이 몰립니다. 스무 명이 살 가격은 **수요곡선**에서 찾은 8만 원입니다. 단가와 한계비용의 차이 4에 스무 명을 곱한 80만 원이 고정비를 내기 전 남는 돈입니다.
+승객 한 명의 추가 비용이 4만 원이고 빈자리가 충분하면 12−0.4Q=4에서 Q=20입니다. 여기서 한계수입의 높이 4에 표를 팔면 40명이 몰립니다. 스무 명이 살 가격은 **수요곡선**에서 찾은 8만 원입니다. 단가와 한계비용의 차이 4에 스무 명을 곱한 80만 원이 고정비를 내기 전 남는 돈입니다. 가격에서 한계비용을 뺀 차액이 가격에서 차지하는 비중을 **러너 지수**라고 부릅니다. 이 열차에서는 (8−4)/8=0.5입니다.
 
 <figure class="econ-lab"></figure>
 
@@ -346,9 +314,7 @@ ${economicsFigure("econ-fig-9.2-79.jpg", "독점기업의 수량과 가격, 이�
 고정비가 높아지면 S가 위로 올라가는데 한계비용은 그대로입니다. 계속 영업한다면 R의 위치는 바뀌지 않습니다. 고정비를 일정 비율 가격에 얹는 방식으로 요금을 결정할 것이라는 예상과 다른 대목입니다. 장기에 운행을 유지할지 결정할 때는 S가 R을 넘는지 중요합니다. 가격 결정과 노선 폐지라는 두 질문을 분리합니다.
 `],
     ["동일한 좌석에 다른 가격을 받는 법", `
-${termDefinitions([["가격차별", "공급비용 차이로 설명되지 않는 가격 차이를 두어 같은 상품에 대해 구매자나 구매 방식에 따라 다른 가격을 받는 전략입니다.", "더 넓은 좌석 때문에 비용이 커진 차액과 지불의사 차이를 이용하는 할인액을 구분해야 합니다."], ["제3급 가격차별", "확인할 수 있는 구매자 집단을 나누고 각 집단에 서로 다른 가격을 적용하는 방식입니다.", "신분증으로 자격을 확인하는 학생 할인이 사례가 될 수 있습니다."]])}
-
-**가격차별**은 비용 차이로 온전히 설명되지 않는 가격 차이를 이용해 지불의사가 다른 고객에게 다른 조건을 적용하는 전략입니다. 싼 표를 산 사람이 자유롭게 웃돈을 붙여 되팔 수 있으면 비싼 가격이 유지되기 어렵습니다. 신분 확인과 양도 제한이 가격 설계의 일부가 되는 이유입니다.
+**가격차별**은 비용 차이로 온전히 설명되지 않는 가격 차이를 이용해 지불의사가 다른 고객에게 다른 조건을 적용하는 전략입니다. 싼 표를 산 사람이 자유롭게 웃돈을 붙여 되팔 수 있으면 비싼 가격이 유지되기 어렵습니다. 신분 확인과 양도 제한이 가격 설계의 일부가 되는 이유입니다. 예를 들어 같은 좌석을 학생과 일반인에게 다른 요금으로 파는 것처럼 판매자가 구분할 수 있는 집단에 따라 가격을 달리하면 **제3급 가격차별**입니다.
 
 ${economicsTable("가격차별의 방식", ["구분", "필요한 정보", "사례"], [["1급", "개인별 최대 지불액", "각 손님에 맞춘 완전한 개별 가격"], ["2급", "고객의 자발적 선택", "구매량과 변경 조건에 따른 요금표"], ["3급", "구별할 수 있는 집단", "학생과 일반인 요금"]])}
 
@@ -367,20 +333,16 @@ ${economicsTable("같은 비용 아래 가격 방식별 계산, 수량은 연속
 완전한 1급 차별이 가능하고 추가 비용이 4라면 지불의사가 4를 넘는 승객은 모두 태울 수 있습니다. 이론상 사중손실이 사라지지만 잉여는 회사에 돌아갑니다. 집단별 가격에서는 기존에 배제됐던 시장이 열릴 수도, 높은 가치를 둔 이용자가 다른 집단에 자리를 빼앗길 수도 있습니다. 이용자 수와 좌석 배분을 따로 봐야 합니다.
 `],
     ["변경권을 설계하는 작은 실험", `
-${termDefinitions([["제2급 가격차별", "수량이나 이용 조건이 다른 요금표를 제시하고 구매자가 자신의 수요 특성에 따라 스스로 선택하게 하는 방식입니다.", "예약 변경 제한에 민감한 승객은 비싼 자유 변경권을 고를 수 있습니다."]])}
-
-여행객은 기본 표에 6만 원까지, 출장객은 9만 원까지 낼 용의가 있습니다. 일정 변경권이 있으면 각각 최대 1만 원과 5만 원을 더 낼 용의가 있습니다. 기본 표 6만 원과 변경 가능 표 10만 원을 제시하면 여행객은 변경권에 4만 원을 더 내지 않습니다. 출장객은 기본 표에서 3만 원, 변경 가능 표에서 4만 원의 순편익을 얻어 후자를 고릅니다.
+고객의 직업을 직접 확인하지 않아도 요금과 변경 조건이 다른 여러 표를 제시해 고객 스스로 골라 사게 할 수 있습니다. 상품 묶음이나 구매량을 통해 고객의 선택을 유도하는 **제2급 가격차별**입니다. 여행객은 기본 표에 6만 원까지, 출장객은 9만 원까지 낼 용의가 있습니다. 일정 변경권이 있으면 각각 최대 1만 원과 5만 원을 더 낼 용의가 있습니다. 기본 표 6만 원과 변경 가능 표 10만 원을 제시하면 여행객은 변경권에 4만 원을 더 내지 않습니다. 출장객은 기본 표에서 3만 원, 변경 가능 표에서 4만 원의 순편익을 얻어 후자를 고릅니다.
 
 변경 가능 표를 13만 원으로 올리면 출장객의 최대 지불액 14만 원보다 여전히 쌉니다. 하지만 순편익은 1만 원이므로 기본 표로 이동합니다. 구매를 거절하지 않을 조건과 회사가 의도한 상품을 스스로 고를 **유인합치 조건**은 따로 계산합니다. 변경권의 실제 처리 비용이나 좌석 부족도 수익성을 바꿉니다.
 `],
     ["자연독점에서 적자를 처리하는 방법", `
-${termDefinitions([["자연독점", "관련 수요량을 한 기업이 모두 공급하는 비용이 여러 기업이 나누어 공급하는 총비용보다 작은 시장입니다.", "같은 거리에 수도관을 중복해서 설치하는 비용 때문에 한 망을 공유하는 편이 더 쌀 수 있습니다."], ["한계비용 가격설정", "마지막 단위의 추가 공급비용과 소비자가 지불하는 단위 가격을 같게 정하는 원칙입니다.", "평균비용이 한계비용보다 높으면 공급비 전부를 회수할 추가 수단이 필요합니다."]])}
-
 ${economicsFigure("econ-fig-9.1-74.jpg", "시장 수요보다 큰 효율적 생산 규모", "장기평균비용이 가장 낮아지는 구간은 생산량 8천 부근부터 시작합니다. 여기서는 그보다 앞에서 시장 수요와 만납니다.", "9.1", "m63913")}
 
 현재의 시장규모에서 두 업체로 나누면 각각이 더 적은 수량을 처리해야 합니다. 평균비용이 내려가는 부분에 있으므로 업체별 비용 부담이 올라갈 수 있습니다. 다만 도시가 성장해 시장 수요가 크게 오른쪽으로 움직이면 두 개의 설비를 모두 충분한 규모로 돌릴 수 있습니다. 기술이 바뀌어 작은 설비를 싸게 만들 수 있게 되어도 판단은 달라집니다. 자연독점은 시장 범위와 시대의 조건에 달려 있습니다.
 
-철도망의 총비용이 60+4Q라면 두 회사가 각자 선로를 놓아 같은 총량을 실어 나를 때 고정비 60을 두 번 냅니다. 관련 수량 범위에서 한 기업의 비용이 분할 공급의 합보다 낮은 **자연독점**입니다. 한계비용 4로 가격을 규제하면 40명을 태우지만 60의 고정비를 회수하지 못합니다.
+승객 한 명을 더 태우는 데 드는 비용과 요금을 일치시키는 **한계비용 가격설정**을 해 봅시다. 철도망의 총비용이 60+4Q라면 두 회사가 각자 선로를 놓아 같은 총량을 실어 나를 때 고정비 60을 두 번 냅니다. 관련 수량 범위에서 한 기업의 비용이 분할 공급의 합보다 낮은 **자연독점**입니다. 한계비용 4로 가격을 규제하면 40명을 태우지만 60의 고정비를 회수하지 못합니다.
 
 평균비용과 수요가격이 같은 식 4+60/Q=12−0.2Q를 풀면 10석과 30석이 나옵니다. 그중 큰 수량 30석에서 요금 6이면 보조금 없이 비용을 충당합니다. 다른 방법은 이용료를 4로 유지하고 재정이나 정액 가입비로 고정비를 마련하는 것입니다. 가입비로 일부 이용자가 빠지거나 세금 조달에 비용이 든다면 이 방법도 완전하지 않습니다.
 
@@ -419,10 +381,10 @@ ${economicsTable("같은 회원권을 제시하는 네 방법, 무차별하면 �
 
 세금으로 2를 보충하는 안과 사용료를 올리는 안을 비교할 때 보조금의 재원 조달 비용, 승객 중 저소득층의 비중, 출퇴근 혼잡이 다른 승객에게 주는 불편을 추가해야 합니다. 좌석이 꽉 차면 추가 승객 한 명 때문에 다른 승객이 타지 못하는 기회비용도 생깁니다. 한산한 시간대를 전제로 만든 사용료 2를 그대로 출근 시간의 효율적인 가격이라고 할 수 없는 이유입니다.
 `],
-    ["원서 읽기 · 독점 이윤은 다음 발명을 앞당길까", `
+    ["사례 읽기 · 독점 이윤은 다음 발명을 앞당길까", `
 교재는 발명에 성공하기 전의 기업과 진입장벽을 이미 확보한 기업의 유인을 구분합니다. 독점 이윤을 한동안 얻을 수 있다는 전망은 연구에 뛰어들게 할 수 있고, 이미 경쟁 압력이 약해진 기업은 제품을 다시 개선하는 일을 늦출 수도 있습니다.
 
-${economicsReading("9.2", "m63942", "The problem of inefficiency for monopolies often runs even deeper than these issues, and also involves incentives for efficiency over longer periods of time. There are counterbalancing incentives here. On one side, firms may strive for new inventions and new intellectual property because they want to become monopolies and earn high profits—at least for a few years until the competition catches up. In this way, monopolies may come to exist because of competitive pressures on firms. However, once a barrier to entry is in place, a monopoly that does not need to fear competition can just produce the same old products in the same old way—while still ringing up a healthy rate of profit. John Hicks, who won the Nobel Prize for economics in 1972, wrote in 1935: “The best of all monopoly profits is a quiet life.” He did not mean the comment in a complimentary way. He meant that monopolies may bank their profits and slack off on trying to please their customers.")}
+${economicsReading("9.2", "m63942", "“기업은 경쟁자가 따라잡기 전 몇 년 동안이라도 독점적 지위를 얻고 높은 이윤을 누리기 위해 새로운 발명과 지식재산 확보에 힘쓸 수 있다. ⋯ 그러나 일단 진입장벽이 생겨 경쟁을 두려워할 필요가 없는 독점기업은 늘 만들던 제품을 똑같은 방식으로 생산하면서도 상당한 이윤을 계속 올릴 수 있다.”", "The problem of inefficiency for monopolies often runs even deeper than these issues, and also involves incentives for efficiency over longer periods of time. There are counterbalancing incentives here. On one side, firms may strive for new inventions and new intellectual property because they want to become monopolies and earn high profits—at least for a few years until the competition catches up. In this way, monopolies may come to exist because of competitive pressures on firms. However, once a barrier to entry is in place, a monopoly that does not need to fear competition can just produce the same old products in the same old way—while still ringing up a healthy rate of profit. John Hicks, who won the Nobel Prize for economics in 1972, wrote in 1935: “The best of all monopoly profits is a quiet life.” He did not mean the comment in a complimentary way. He meant that monopolies may bank their profits and slack off on trying to please their customers.")}
 
 연구에 성공하면 매년 30억 원씩 3년간 이윤이 늘고 실패하면 추가 수입이 없습니다. 성공 확률은 절반이고 연구비는 지금 35억 원입니다. 이자율을 잠시 0으로 두면 기대이득 45에서 연구비를 뺀 10이 남습니다. 곧바로 모방이 가능해 추가 수입을 첫해에만 얻는다면 기대수입은 15가 되어 같은 연구는 시작하기 어렵습니다.
 
@@ -454,17 +416,13 @@ ${economicsReading("9.2", "m63942", "The problem of inefficiency for monopolies 
   ]),
   economicsLecture(12, [
     ["한 골목의 많은 카페와 두 배달 앱", `
-카페가 열 곳인 골목에서 한 곳이 가격을 올려도 모든 단골이 떠나지는 않습니다. 원두와 좌석, 출근길 동선이 다릅니다. 반면 배달 주문을 두 앱이 나눠 받으면 한 앱의 쿠폰 정책에 다른 앱이 맞대응한 결과까지 카페 매출에 반영됩니다. 두 시장 모두 가격 결정력이 있지만 상대의 행동을 다루는 방식이 다릅니다.
-
-${termDefinitions([["독점적 경쟁", "여러 기업이 서로 차별화된 상품을 판매하고 진입과 퇴출이 비교적 자유로운 시장 구조입니다.", "단골이 있는 카페는 약간의 가격 재량이 있어도 주변 가게의 신메뉴와 신규 입점을 의식합니다."], ["과점", "소수 기업의 선택이 서로의 이윤에 큰 영향을 미쳐 상대의 반응을 고려해야 하는 시장 구조입니다.", "두 배달 앱이 서로의 할인 정책을 예상해 수수료를 정합니다."]])}
+카페가 열 곳인 골목에서 한 곳이 가격을 올려도 모든 단골이 떠나지는 않습니다. 원두와 좌석, 출근길 동선이 다릅니다. 반면 배달 주문을 두 앱이 나눠 받으면 한 앱의 쿠폰 정책에 다른 앱이 맞대응한 결과까지 카페 매출에 반영됩니다. 두 시장 모두 가격 결정력이 있지만 상대의 행동을 다루는 방식이 다릅니다. 시장을 소수의 기업이 차지해 자기 결정에 경쟁사가 어떻게 대응할지 고려해야 하는 시장구조가 **과점**입니다.
 
 <div class="focus"><b>학습 목표</b><ol><li>독점적 경쟁의 장기균형을 그림 없이 설명합니다.</li><li>보수표에서 최적반응과 내시균형을 찾습니다.</li><li>반복 게임에서 오늘의 선택에 영향을 주는 미래 가치를 계산합니다.</li></ol></div>
 
 ${economicsPhoto("econ-_C10_P000.jpg", "진열대의 세탁 세제 제품들", "상표 수와 독립된 의사결정 기업 수가 같은지 소유 관계를 확인해 봅시다.", "“DSC_7174” by Pixel Drip/Flickr", "m63855", "BY")}
 `],
     ["차별화와 자유 진입", `
-${termDefinitions([["초과설비", "기업이 평균총비용을 최소로 만드는 생산량보다 적게 생산하는 상태입니다.", "차별화된 카페는 장기 경제적 이윤이 0이어도 손님을 더 받으면 잔당 비용을 낮출 여지가 있습니다."]])}
-
 **독점적 경쟁**에서는 조금씩 다른 제품을 여러 기업이 팔고 새 기업이 들어오기 쉽습니다. 개별 카페는 우하향 수요에 직면하므로 한계수입과 한계비용이 만나는 수량을 고릅니다. 기존 업체의 이윤이 높으면 유사한 카페가 들어와 고객을 나눕니다. 개별 업체가 같은 가격에 팔 수 있는 수량이 줄어듭니다.
 
 장기에 경제적 이윤이 0이면 가격과 평균총비용이 같습니다. 수요가 평균총비용보다 높은 구간이 남으면 그 양을 팔아 이윤을 얻을 수 있으므로 매끄러운 내부해에서는 두 곡선이 접합니다. 수요가 우하향하므로 평균비용도 내려가는 구간에서 만납니다. 최저평균비용 수량까지 남은 거리를 **초과설비**라고 부릅니다. 품목이 다양해진 소비자 편익까지 따져야 사회적 평가가 가능합니다.
@@ -476,8 +434,6 @@ ${economicsFigure("econ-fig-10.1-83.jpg", "새 카페의 진입과 기존 카페
 오른쪽에서는 반대입니다. 처음에 가격이 평균비용보다 낮아 일부분이 장기적으로 시장을 떠납니다. 남아 있는 가게의 수요가 증가하면서 가격과 평균비용이 Z 부근에서 다시 만납니다. 가게가 하나 줄었다고 소비자 전부가 커피를 끊지는 않습니다. 전체 커피 시장 수요와 개별 점포의 수요가 동시에 같은 방향으로 움직일 이유가 없다는 점을 기억합니다.
 `],
     ["상대의 선택을 열로 고정하기", `
-${termDefinitions([["전략", "상대와 상호작용할 때 자신이 맞닥뜨릴 수 있는 각 상황에서 어떻게 행동할지 정한 계획입니다.", "한 번 동시에 할인 여부를 정하는 게임에서는 할인과 유지가 각각 하나의 순수전략입니다."], ["보수", "어떤 전략 조합이 실현되었을 때 각 참가자가 얻는 결과의 가치입니다.", "행 기업의 이윤을 먼저 쓰기로 했다면 모든 칸에서 첫 숫자가 행 기업의 보수입니다."], ["최적반응", "상대의 전략을 주어진 것으로 보았을 때 자기 보수를 가장 크게 하는 전략입니다.", "상대가 할인하는 열에서 내 보수만 비교합니다. 같은 최고 보수를 주는 전략이 여럿일 수 있습니다."]])}
-
 두 업체 가와 나가 다음 달에 정상가를 받을지 할인할지 동시에 고릅니다. 금액은 백만 원이고 각 칸에서 가의 이윤을 먼저 썼습니다. 한쪽만 할인하면 고객이 몰리고 양쪽이 모두 할인하면 시장을 나누면서 마진만 줄어듭니다.
 
 ${economicsTable("동시 선택의 보수표", ["가의 선택", "나 정상가", "나 할인"], [["가 정상가", "8, 8", "2, 10"], ["가 할인", "10, 2", "5, 5"]])}
@@ -485,8 +441,6 @@ ${economicsTable("동시 선택의 보수표", ["가의 선택", "나 정상가"
 나가 정상가인 열에서 가는 8보다 10을 선호합니다. 나가 할인한 열에서도 2보다 5를 선호합니다. 상대가 어느 쪽이든 할인하는 편이 나아 할인은 가의 **엄격한 우월전략**입니다. 이번에는 행을 고정하고 두 번째 숫자를 가로로 읽습니다. 나에게도 할인이 우월전략입니다.
 `],
     ["함께 바꾸면 낫지만 혼자서는 못 바꾼다", `
-${termDefinitions([["엄격한 우월전략", "다른 참가자가 무엇을 하든 자신의 어떤 다른 전략보다 높은 보수를 주는 전략입니다.", "상대가 유지해도 할인해도 내 할인 이익이 더 크다면 할인이 이에 해당합니다."], ["내시균형", "다른 참가자의 전략이 그대로일 때 어느 누구도 혼자 전략을 바꾸어 더 높은 보수를 얻을 수 없는 전략의 조합입니다.", "모두의 최적반응이 겹친 칸을 찾습니다. 전체 보수 합계가 가장 큰 칸과 다를 수 있습니다."], ["죄수의 딜레마", "각자가 우월전략을 선택한 결과가 두 사람 모두에게 협력했을 때보다 불리한 게임입니다.", "서로 가격을 유지했다면 이윤이 더 컸어도 각자에게 먼저 할인할 유인이 있습니다."]])}
-
 서로 할인하는 칸에서는 어느 쪽도 상대가 그대로일 때 혼자 정상가로 바꾸고 싶지 않습니다. 이런 상태를 **내시균형**이라 합니다. 둘이 동시에 정상가로 돌아가면 각자 3씩 더 얻습니다. 이윤 합계가 16인 칸에서 한 업체는 혼자 바꿔 10을 얻을 수 있으므로 그 칸은 일회 게임의 균형이 아닙니다. 개인 유인과 공동 결과가 어긋나는 죄수의 딜레마입니다.
 
 할인으로 소비자가 얻은 잉여는 기업 보수표에 없습니다. 기업 합산 이윤이 가장 큰 칸이 사회적으로 바람직하다는 결론은 나오지 않습니다. 경쟁사끼리 가격이나 물량을 합의하는 담합은 경쟁법의 규제 대상입니다. 이 모형은 독립적 가격 선택과 협조의 유인을 구분하기 위해 사용합니다.
@@ -501,9 +455,7 @@ ${economicsTable("표준 규격 선택", ["가의 선택", "나 대형", "나 �
 <details><summary>혼합 균형에서 가가 대형을 택할 확률은?</summary><p>나의 보수로 계산합니다. 가의 대형 확률을 r로 놓으면 3r=4(1−r)입니다. r=4/7입니다. 자기 확률을 구할 때 상대 보수를 쓰는 까닭은 상대가 두 선택을 모두 쓸 수 있어야 하기 때문입니다.</p></details>
 `],
     ["미래가 현재의 선택을 바꿀 때", `
-${termDefinitions([["반복게임", "같은 기본 게임을 여러 차례 하며 지난 행동과 결과에 따라 이후 선택을 조정할 수 있는 게임입니다.", "오늘 보인 행동이 내일부터 상대가 어떤 가격을 정할지에 영향을 줄 수 있습니다."]])}
-
-처음의 할인 표로 돌아갑니다. 매기 정상가를 유지하되 한 번이라도 할인이 관측된 뒤에는 영원히 둘 다 할인을 택하는 이론적 전략을 비교합니다. 내년의 1을 오늘 δ로 평가하면 계속 8을 얻는 현재가치는 8+8δ+8δ²+…입니다. 첫 항을 빼면 원래 합에 δ를 곱한 값이 남으므로 합은 8/(1−δ)입니다.
+처음의 할인 표로 돌아갑니다. 같은 카페들이 매주 할인 여부를 새로 결정하며 이전 결과를 기억하는 상황은 **반복게임**입니다. 매기 정상가를 유지하되 한 번이라도 할인이 관측된 뒤에는 영원히 둘 다 할인을 택하는 이론적 전략을 비교합니다. 내년의 1을 오늘 δ로 평가하면 계속 8을 얻는 현재가치는 8+8δ+8δ²+…입니다. 첫 항을 빼면 원래 합에 δ를 곱한 값이 남으므로 합은 8/(1−δ)입니다.
 
 <figure class="econ-math"><b>이탈 유인의 경계</b><strong>8/(1−δ) ≥ 10 + 5δ/(1−δ)</strong><figcaption>0 이상 1 미만의 할인인자에서 정리하면 5δ ≥ 2입니다.</figcaption></figure>
 
@@ -519,8 +471,6 @@ ${economicsFigure("econ-fig-10.2-84.jpg", "경쟁사의 반응에 따라 꺾이�
 두 방향의 가격 변화에서 고객이 이탈하거나 유입되는 정도가 다른 관계를 그리면 현재 가격에서 **굴절수요곡선**이 생깁니다. 이 가정은 관측된 가격이 왜 어느 정도 유지될 수 있는지 설명합니다. 왜 첫 가격이 하필 500달러였는지는 별도의 설명이 필요합니다. 가격이 한동안 그대로라는 사실로 업체들이 실제로 어떤 의사소통을 했는지 판정할 수도 없습니다.
 `],
     ["수량을 고를 때와 가격을 고를 때", `
-${termDefinitions([["쿠르노 경쟁", "각 기업이 상대의 생산량을 주어진 것으로 보고 동시에 자기 생산량을 선택하는 과점 모형입니다.", "시장 총량이 정해지고 나면 수요곡선에서 판매가격이 결정됩니다."], ["베르트랑 경쟁", "각 기업이 상대의 가격을 주어진 것으로 보고 동시에 자신의 판매가격을 정하는 과점 모형입니다.", "동일 상품과 충분한 생산 능력 등 가정이 있어야 조금 싸게 파는 기업에 전체 수요가 몰립니다."]])}
-
 시장가격이 90−Q이고 단위비용이 30인 두 기업이 수량을 동시에 정합니다. 가의 이윤은 (60−q가−q나)q가입니다. 나의 수량을 고정하고 이 이차식의 꼭짓점을 구하면 가의 **최적반응**은 (60−q나)/2입니다. 음수가 될 때는 0을 고릅니다. 대칭적으로 각자 20을 만들고 가격은 50입니다. 이를 쿠르노 경쟁이라 합니다.
 
 <h3>상대의 반응을 예상하고 먼저 움직이는 회사</h3>
@@ -570,10 +520,10 @@ ${economicsTable("가능한 최종 결과", ["진입자의 행동", "기존 가�
 
 이 예의 분석은 스스로 정한 가격 경쟁과 경쟁사 간 부당한 합의를 구별하는 데도 유용합니다. 시장에서 서로의 반응을 예상한다는 사실은 관찰되는 가격이 비슷할 수 있는 여러 메커니즘 중 하나입니다. 표시 가격 외에 원가, 계약 시점, 할인 적용 범위와 거래 기록 등 추가 증거 없이 기업 사이에 합의가 있었는지는 단정하기 어렵습니다.
 `],
-    ["원서 읽기 · 보수표에 징역 연수를 적을 때", `
+    ["사례 읽기 · 보수표에 징역 연수를 적을 때", `
 교재의 죄수의 딜레마에서는 두 사람이 따로 결정을 내립니다. 둘 다 침묵하면 각각 2년, 한 사람만 자백하면 자백한 쪽은 1년이고 침묵한 쪽은 8년, 모두 자백하면 각각 5년입니다. 두 사람 모두 자기 형기가 짧을수록 좋다고 가정합니다.
 
-${economicsReading("10.2", "m63856", "Two co-conspirators are arrested. When they are taken to the police station, they refuse to say anything and are put in separate interrogation rooms. Eventually, a police officer enters the room where Prisoner A is being held and says: “You know what? Your partner in the other room is confessing. Your partner is going to get a light prison sentence of just one year, and because you’re remaining silent, the judge is going to stick you with eight years in prison. Why don’t you get smart? If you confess, too, we’ll cut your jail time down to five years, and your partner will get five years, also.” Over in the next room, another police officer is giving exactly the same speech to Prisoner B. What the police officers do not say is that if both prisoners remain silent, the evidence against them is not especially strong, and the prisoners will end up with only two years in jail each.")}
+${economicsReading("10.2", "m63856", "“두 공범이 체포됐다. ⋯ 경찰관이 A에게 말한다. ‘옆방의 공범이 자백하고 있어. 공범은 겨우 1년을 선고받겠지만 네가 계속 침묵하면 판사는 네게 8년을 선고할 거야. ⋯ 너도 자백하면 형기를 5년으로 줄여 주지. 공범도 5년이야.’ 옆방에서도 다른 경찰관이 B에게 똑같이 말한다. 두 사람이 모두 침묵하면 증거가 충분하지 않아 각각 2년만 복역한다는 사실은 알려 주지 않는다.”", "Two co-conspirators are arrested. When they are taken to the police station, they refuse to say anything and are put in separate interrogation rooms. Eventually, a police officer enters the room where Prisoner A is being held and says: “You know what? Your partner in the other room is confessing. Your partner is going to get a light prison sentence of just one year, and because you’re remaining silent, the judge is going to stick you with eight years in prison. Why don’t you get smart? If you confess, too, we’ll cut your jail time down to five years, and your partner will get five years, also.” Over in the next room, another police officer is giving exactly the same speech to Prisoner B. What the police officers do not say is that if both prisoners remain silent, the evidence against them is not especially strong, and the prisoners will end up with only two years in jail each.")}
 
 ${economicsTable("형기의 음수를 보수로 기록한 표, 앞은 행 참가자", ["나의 선택", "상대가 침묵", "상대가 자백"], [["침묵", "−2, −2", "−8, −1"], ["자백", "−1, −8", "−5, −5"]])}
 
