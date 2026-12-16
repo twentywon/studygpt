@@ -24,6 +24,9 @@ aside{position:sticky;top:0;border-right:1px solid var(--line);padding:44px 28px
 progress{display:block;width:100%;height:6px;background:#ebeff6;border:0;border-radius:5px;overflow:hidden}
 progress::-webkit-progress-bar{background:#ebeff6}
 progress::-webkit-progress-value{background:var(--blue)}
+progress::-moz-progress-bar{background:var(--blue)}
+.lesson small,.currentPercent{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums}
+.currentPercent{color:var(--blue);font-weight:650}
 .caption{margin:32px 0 14px;border-top:1px solid var(--line);padding-top:29px;font-size:15px;font-weight:700}
 .caption span{font-size:13px;background:#edf3ff;border-radius:6px;padding:2px 6px}
 .lesson,.section,.add{width:100%;font-size:15px;line-height:1.45}
@@ -39,6 +42,8 @@ progress::-webkit-progress-value{background:var(--blue)}
 .current:after{background:var(--blue);box-shadow:0 0 0 3px #edf3ff}
 .add{margin:24px 0;color:#54627a;justify-content:center;border:1px dashed #c6cfde;border-radius:9px;padding:11px}
 main{padding:36px 0 120px;min-width:0}
+/* The reader restores its own paragraph anchor as images and text reflow. */
+:root:has(article){overflow-anchor:none}
 .hero{border-radius:18px;padding:4.8%;background:#eaf1ff}
 .print{background:linear-gradient(95deg,#102a48 2%,#17365a 29%,#21456c20 77%),url(i_290f.jpg) right center/76% auto no-repeat,#17365a;color:white}
 .hero strong{display:flex;align-items:center;gap:10px;font-size:16px;color:#99532c}
@@ -142,7 +147,7 @@ a{text-underline-offset:3px}
 header{background:white}
 .browsing #layout{display:block}
 .browsing main{padding-top:58px}
-.catalogTitle,.listTitle,.cardTitle,.cardInfo,.lectureRow{
+.catalogTitle,.listTitle,.cardTitle,.cardInfo{
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -180,13 +185,34 @@ header{background:white}
 #stars button,.lectureRow{background:white;padding:22px}
 .back{font-size:15px;color:var(--muted);margin-bottom:22px}
 .back svg{transform:rotate(180deg)}
-.courseHeader{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#162c49;padding:44px;color:white}
+.courseSummary,.catalogTitle+.resumeBar{overflow:hidden;border-radius:18px;background:white;border:1px solid #dfe5ee;box-shadow:0 4px 12px #18385608}
+.courseHeader{position:relative;isolation:isolate;background:#162c49;padding:32px 38px;color:white}
 .courseHeader .art{position:absolute;z-index:-1;right:0;top:0;bottom:0;width:58%;aspect-ratio:auto;mask-image:linear-gradient(to right,transparent,#000)}
-.courseHeader h1{margin-bottom:16px;text-shadow:0 1px 6px #18385688}
+.courseHeader h1{margin-bottom:12px;text-shadow:0 1px 6px #18385688}
+.courseMeter{display:flex;align-items:center;gap:12px;margin-top:16px;max-width:350px;font-size:14px;font-weight:600;white-space:nowrap}
+.courseMeter progress{flex:1;min-width:0;background:#ffffff40;--blue:#92c8ff}
+.courseMeter progress::-webkit-progress-bar{background:transparent}
+.resumeBar{display:flex;align-items:center;gap:16px;padding:20px 36px}
+.catalogTitle+.resumeBar{padding:19px 24px;margin-bottom:24px}
+.catalogTitle+.resumeBar[hidden]{display:none}
+.resumeIcon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;color:var(--blue);background:#edf3ff}
+.resumeIcon svg{width:22px;height:22px}
+#resumeInfo{min-width:0;line-height:1.4;word-break:keep-all}
+#resumeInfo small{display:block;color:var(--blue);font-size:14px;font-weight:600;margin-bottom:3px}
+#resumeInfo strong{font-size:18px;letter-spacing:-.02em}
+#resume{margin-left:auto;flex:none;gap:12px}
+#resume svg{width:16px;height:16px;stroke-width:2.4}
 .listTitle{margin:40px 0 18px}
-.lectureRow{width:100%;border:1px solid var(--line);border-radius:12px;font-size:18px;margin-top:10px}
+#first{color:var(--blue);background:#edf2ff}
+#first:hover{background:#dfe9fe}
+.lectureRow{display:grid;width:100%;border:1px solid var(--line);border-radius:12px;font-size:18px;margin-top:10px;line-height:1.4;gap:16px}
 .lectureRow b{color:var(--blue);font-size:16px;flex:none}
-.lectureRow span{margin-right:auto}
+.rowProgress{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.rowProgress progress{min-width:0;flex:1}
+.rowProgress span{min-width:38px;text-align:right}
+.rowProgress.started{color:var(--blue)}
+.rowProgress.complete{--blue:#14806c;color:#117460}
+.available:hover,.available:focus-visible{border-color:var(--blue)}
 .credit,.credit a{font-size:13px;line-height:1.6;color:var(--muted)}
 .credit{margin-top:32px}
 .emptyCourse{background:white;border:1px dashed #ccd6e6;padding:40px 16px;text-align:center;color:var(--muted);border-radius:12px}
@@ -203,31 +229,40 @@ header{background:white}
   .cardTitle{font-size:21px}
   .cardInfo{margin:12px 0}
   .courseHeader{padding:28px 18px}
-  .lectureRow{font-size:16px;padding:18px 14px}
+  .courseHeader .art{mask-image:linear-gradient(to right,transparent,#0004 58%,#000)}
+  .courseMeter{max-width:265px;font-size:13px}
+  .resumeBar,.catalogTitle+.resumeBar{padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:14px 12px}
+  .resumeIcon{width:38px;height:38px}
+  #resumeInfo small{font-size:13px}
+  #resumeInfo strong{font-size:16px}
+  #resume{grid-column:1/-1;width:100%;font-size:14px;padding:12px}
+  .lectureRow{font-size:16px}
 }
 
 /* Curriculum and optional source commentary */
 .unit h3{margin:30px 0 12px;font-size:19px}
-.unit .lectureRow{display:grid;grid-template-columns:66px 1fr 145px 104px;gap:14px;line-height:1.4}
 @media(min-width:801px){
-  .unit .lectureRow:not(:has(.period)){grid-template-columns:66px 1fr 104px}
+  .lectureRow{grid-template-columns:62px minmax(0,1fr) clamp(116px,13vw,156px) 98px}
+  .lectureRow:has(.period){grid-template-columns:62px minmax(0,1fr) 130px clamp(116px,13vw,156px) 98px}
 }
-.unit .lectureRow span{margin:0}
 .lectureRow small{display:block;font-size:15px;margin-top:5px;color:#58677d;font-weight:400}
 .lectureRow em,.period{font-size:14px;font-style:normal;color:var(--muted);text-align:right}
-.lectureRow em{display:flex;align-items:center;justify-content:flex-end;font-weight:600;gap:4px}
-.available{border-color:#9eb9ff;box-shadow:0 3px 10px #285ce10a}
+.lectureRow em{grid-column:-2/-1;display:flex;align-items:center;justify-content:flex-end;font-weight:600;gap:4px}
+.available{box-shadow:0 3px 10px #285ce10a}
+.available:has(.started){border-color:#9eb9ff}
 .available em,.available svg{color:var(--blue)}
 .planned b{color:#647188}
 details{border:1px solid var(--line);border-radius:12px;margin:18px 0;padding:0 18px;background:#fafbfe}
 summary{cursor:pointer;color:#234c9f;font-weight:650;font-size:.94em;padding:14px 0}
 details p{font-size:.95em;margin-top:0}
 @media(max-width:800px){
-  .unit .lectureRow{grid-template-columns:auto 1fr auto;gap:8px 12px;padding:16px}
-  .unit .lectureRow span:first-of-type{grid-column:1/-1;grid-row:2}
+  .lectureRow{grid-template-columns:auto 1fr auto;gap:8px 12px;padding:16px}
+  .lectureName{grid-column:1/-1;grid-row:2}
+  .lectureRow em{grid-row:1}
+  .rowProgress{grid-column:1/-1;grid-row:3;margin-top:3px;font-size:13px}
   .period{text-align:left}
   .lectureRow small{font-size:14px}
-  .unit .lectureRow em,.period{font-size:13px}
+  .lectureRow em,.period{font-size:13px}
   .unit h3{font-size:17px}
 }
 
@@ -282,7 +317,9 @@ details p{font-size:.95em;margin-top:0}
 .reader aside {height:calc(100dvh - 63px);top:63px;padding:37px 20px 45px 0;scrollbar-width:thin;scrollbar-color:var(--diagram-line) transparent}
 .reader #switch {justify-content:flex-start;font-size:16px;gap:10px}
 .reader #switch svg {color:var(--blue);width:17px}
-.reader .railTitle {font-size:12px;color:var(--muted);margin:28px 0 12px}
+.reader .railTitle {display:flex;align-items:center;font-size:13px;color:var(--muted);margin:21px 0 9px}
+.reader aside progress{margin-bottom:18px;background:var(--line)}
+.reader aside progress::-webkit-progress-bar{background:var(--line)}
 .reader .section {padding:7px 0 7px 13px;font-size:14px;font-weight:600;color:var(--sidebar-text);border-left:2px solid var(--line);word-break:keep-all}
 .reader .section:before,.reader .section:after {display:none}
 .reader .sub {font-size:13px;font-weight:450;color:var(--muted);padding:5px 0 5px 25px}

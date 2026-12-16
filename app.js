@@ -9,6 +9,7 @@ const state = JSON.parse(localStorage.getItem(key)) || {
 const course = () => state.courses[state.course];
 const lesson = () => course().lessons[state.lesson];
 let tab = '강의 내용';
+let readingSession;
 let timer;
 function notify(message) {
   const box = $('[role=status]');
@@ -21,8 +22,8 @@ function save() {
   try { localStorage.setItem(key, JSON.stringify(state, (key,value) => {
     if(!isPublishedLesson(value)) return value;
     // Preserve notes saved by older versions when updating progress.
-    const {id,done,memo,star,answers} = value;
-    return {id,done,memo,star,answers};
+    const {id,done,memo,star,answers,study} = value;
+    return {id,done,memo,star,answers,study};
   })); }
   catch { notify('브라우저 저장 공간이 부족하거나 저장이 차단됐습니다.'); }
 }
@@ -56,7 +57,8 @@ function installCurriculum(target, units, lessons, legacyFirst = false) {
     const previous = saved.find(item => item.id === content.id)
       ?? (legacyFirst && index === 0 ? saved[0] : undefined);
     const { memo, star, done } = previous ?? {};
-    const published = { ...content, memo, star, done, answers: previous?.id === content.id ? previous.answers : {} };
+    const matching = previous?.id === content.id ? previous : null;
+    const published = { ...content, memo, star, done, answers:matching?.answers ?? {}, study:matching?.study };
     publishedLessons.add(published);
     return published;
   });
@@ -96,6 +98,16 @@ function formatPeriod(period) {
   return period.endsWith('년대') ? period : period + '년';
 }
 
+function lectureStatus(item) {
+  const percent = lessonProgress(item);
+  const action = item.done ? '복습하기' : item.study ? '이어서 보기' : '강의 보기';
+  return `<span class="rowProgress${item.done ? ' complete' : percent ? ' started' : ''}">
+      <progress aria-label="수강 진도" value="${percent}" max="100"></progress>
+      <span>${percent}%</span>
+    </span>
+    <em>${action}${icon('chevron-right')}</em>`;
+}
+
 function syllabusRows({ units, available }) {
   let number = 0;
   return units.map((part,i) => `
@@ -104,11 +116,11 @@ function syllabusRows({ units, available }) {
       ${part.topics.map(([period,title,question]) => {
         number++;
         const content = `<b>제${number}강</b>
-          <span><strong>${title}</strong><small>${question}</small></span>
+          <span class="lectureName"><strong>${title}</strong><small>${question}</small></span>
           ${period ? `<span class="period">${formatPeriod(period)}</span>` : ''}`;
         const published = available[number - 1];
         return published
-          ? `<button class="lectureRow available" data-l="${number - 1}">${content}<em>${published.done ? '복습하기' : '강의 보기'}${icon('chevron-right')}</em></button>`
+          ? `<button class="lectureRow available" data-l="${number - 1}">${content}${lectureStatus(published)}</button>`
           : `<div class="lectureRow planned">${content}<em>준비 중</em></div>`;
       }).join('')}
     </div>`).join('');
@@ -126,6 +138,8 @@ function select(c,l) {
 }
 
 function route() {
+  readingSession?.stop();
+  readingSession = null;
   const match = location.hash.match(/^#course\/(\d+|singularity)(?:\/(\d+)(?:\/term-\d+)?)?$/);
   const index = match && (match[1] === 'singularity' ? state.courses.indexOf(futureCourse) : +match[1]);
   const current = match && state.courses[index];
@@ -142,7 +156,7 @@ function route() {
     state.lesson = reading ? +match[2] : 0;
     document.title = current.title + ' · StudyGPT';
     if (reading) {
-      tab = '강의 내용';
+      tab = reading.quiz && reading.study?.inQuiz ? '확인 퀴즈' : '강의 내용';
       $('#library').innerHTML = icon('list')+'강의 목록';
       render();
     } else {
@@ -151,22 +165,46 @@ function route() {
   } else {
     catalog();
   }
-  window.scrollTo(0,0);
+  if (!reading) window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+window.addEventListener('pagehide', () => readingSession?.checkpoint());
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) readingSession?.checkpoint();
+});
 history.scrollRestoration = 'manual';
+
+function resumeBar(c, home = false) {
+  const item = continueLesson(c);
+  if (!item) return '';
+  const index = c.lessons.indexOf(item);
+  const started = c.lessons.some(l => l.study || l.done);
+  const status = item.study ? '최근 학습' : started ? '다음 강의' : '첫 강의';
+  const context = [home ? escapeText(c.title) : status, label(c,index)];
+  if (item.study?.inQuiz) context.push('확인 퀴즈');
+  if (item.study) context.push('진도 ' + lessonProgress(item) + '%');
+  const action = !started ? '학습 시작하기' : item.done && !item.study?.inQuiz ? '복습하기' : '이어서 학습하기';
+  return `<div class="resumeBar">
+    <span class="resumeIcon">${icon(item.study ? 'clock' : 'book-open')}</span>
+    <div id="resumeInfo"><small>${context.join(' · ')}</small><strong>${escapeText(item.title)}</strong></div>
+    <button id="resume" class="primary" aria-describedby="resumeInfo" data-c="${state.courses.indexOf(c)}" data-l="${index}">${action}${icon('chevron-right')}</button>
+  </div>`;
+}
 
 function catalog() {
   document.title = '내 강좌 · StudyGPT';
+  const latest = lastStudied(state.courses.flatMap(c => c.lessons));
+  const recent = latest && state.courses.find(c => c.lessons.includes(latest));
   const saved = state.courses.flatMap((c,i) => c.lessons.flatMap((l,j) =>
     l.star ? [`<button class="option" data-c="${i}" data-l="${j}">${escapeText(c.title)} · ${label(c,j)}. ${escapeText(l.title)}${icon('chevron-right')}</button>`] : []));
   $('main').innerHTML = `
     <div class="catalogTitle"><h1>내 강좌</h1>
       <input type="search" placeholder="강좌 검색" aria-label="강좌 검색">
     </div>
+    ${recent ? resumeBar(recent, true) : ''}
     <div class="cards">${state.courses.map((c,i)=>{
       const total = totalLessons(c);
-      const completed = c.lessons.filter(l=>l.done).length;
+      const percent = courseProgress(c);
       const cover = Object.hasOwn(covers,c.title) && covers[c.title];
       const curriculum = curricula.get(c);
       return `<button class="card" data-c="${i}">
@@ -174,9 +212,9 @@ function catalog() {
         <span class="cardBody">
           <span class="cardTitle">${escapeText(c.title)}${icon('chevron-right')}</span>
           <span class="cardInfo">${icon('book-open')} 총 ${total}강${curriculum?' · '+curriculum.available.length+'강 공개':''}
-            <span>${total ? Math.round(100*completed/total)+'% 완료' : '강의 준비 중'}</span>
+            <span>${total ? '진도 '+percent+'%' : '강의 준비 중'}</span>
           </span>
-          <progress aria-label="학습 진도" value="${completed}" max="${total || 1}"></progress>
+          <progress aria-label="강좌 진도" value="${percent}" max="100"></progress>
         </span>
       </button>`;
     }).join('')}</div>
@@ -189,33 +227,39 @@ function catalog() {
       card.hidden = !state.courses[i].title.toLowerCase().includes(query);
     });
     $('#empty').hidden = !!$('.card:not([hidden])');
+    if (recent) $('.resumeBar').hidden = !!query;
     if($('#stars')) $('#stars').hidden = !!query;
   };
 }
 
 function coursePage() {
   const {title,lessons} = course();
+  const percent = courseProgress(course());
   const cover = Object.hasOwn(covers,title) && covers[title];
   const curriculum = curricula.get(course());
   $('main').innerHTML = `
     <button class="back">${icon('chevron-right')} 내 강좌</button>
-    <div class="courseHeader">
-      <h1>${escapeText(title)}</h1>
-      <div>총 ${totalLessons(course())}강 · ${curriculum?curriculum.available.length+'강 공개 · ':''} ${lessons.filter(l=>l.done).length}강 완료</div>
-      ${cover ? `<div class="art ${cover[0]}"></div>` : ''}
+    <div class="courseSummary">
+      <div class="courseHeader">
+        <h1>${escapeText(title)}</h1>
+        <div>총 ${totalLessons(course())}강 · ${curriculum?curriculum.available.length+'강 공개 · ':''} ${lessons.filter(l=>l.done).length}강 완료</div>
+        ${lessons.length ? `<div class="courseMeter"><progress aria-label="강좌 진도" value="${percent}" max="100"></progress>진도 ${percent}%</div>` : ''}
+        ${cover ? `<div class="art ${cover[0]}"></div>` : ''}
+      </div>
+      ${resumeBar(course())}
     </div>
     ${course() === futureCourse ? singularity.overview : ''}
     <div class="listTitle"><h2>강의 목록</h2><button id="first" class="primary">${icon('plus')} 강의 추가</button></div>
     ${curriculum ? syllabusRows(curriculum) : ''}
     ${curriculum && lessons.length > curriculum.available.length ? '<h3>보충 강의</h3>' : ''}
-    ${lessons.map((l,i)=>isPublishedLesson(l) ? '' : `<button class="lectureRow" data-l="${i}">
-      <b>${label(course(),i)}</b><span>${escapeText(l.title)}</span>
-      ${l.done ? icon('circle-check') : icon('chevron-right')}
+    ${lessons.map((l,i)=>isPublishedLesson(l) ? '' : `<button class="lectureRow available" data-l="${i}">
+      <b>${label(course(),i)}</b><span class="lectureName">${escapeText(l.title)}</span>
+      ${lectureStatus(l)}
     </button>`).join('')}${lessons.length ? '' : '<p class="emptyCourse">아직 등록된 강의가 없습니다. 첫 강의를 추가해 보세요.</p>'}
     ${cover ? `<p class="credit">표지 · ${cover[1]} &nbsp; <a target="_blank" rel="noopener" href="${typeof cover[3] === 'number' ? 'https://www.gutenberg.org/ebooks/' + cover[3] : cover[3]}">${cover[2]} ↗</a></p>` : ''}`;
   $('.back').onclick = $('#brand').onclick;
   $('#first').onclick = () => showDialog('강의 추가');
-  document.querySelectorAll('button.lectureRow').forEach(btn=>btn.onclick=()=>select(state.course,btn.dataset.l));
+  document.querySelectorAll('button[data-l]').forEach(btn=>btn.onclick=()=>select(state.course,btn.dataset.l));
 }
 function chapterLinks(lesson) {
   const links = [];
@@ -231,14 +275,24 @@ function chapterLinks(lesson) {
   return links.join('');
 }
 
+function refreshProgress() {
+  const percent = courseProgress(course());
+  const current = lessonProgress(lesson());
+  $('.progress b').textContent = percent + '%';
+  $('aside progress').value = isPublishedLesson(lesson()) ? current : percent;
+  $('aside .currentPercent').textContent = current + '%';
+}
+
 function sidebar() {
   const {title,lessons} = course();
-  const done = lessons.filter(l => l.done).length;
-  const percent = Math.round(100*done/(totalLessons(course()) || 1));
+  const percent = courseProgress(course());
+  const current = lessonProgress(lesson());
   if (isPublishedLesson(lesson())) {
     $('aside').innerHTML = `<button id="switch">${icon('library')} ${escapeText(title)} ${icon('chevron-right')}</button>
-      <div class="progress">학습 진도 <b>${percent}%</b></div>
-      <div class="railTitle">${label(course(),state.lesson)}　강의 목차</div>${chapterLinks(lesson())}`;
+      <div class="progress">강좌 진도 <b>${percent}%</b></div>
+      <div class="railTitle">${label(course(),state.lesson)}　강의 목차 <span class="currentPercent">${current}%</span></div>
+      <progress value="${current}" max="100" aria-label="현재 강의 진도"></progress>
+      ${chapterLinks(lesson())}`;
     $('#switch').onclick = $('#library').onclick;
     $('aside').onclick = event => {
       const anchor = event.target.dataset.anchor;
@@ -253,12 +307,13 @@ function sidebar() {
   $('aside').onclick = null;
   $('aside').innerHTML = `
     <button id="switch"><span>${escapeText(title)}</span>${icon('chevron-down')}</button>
-    <div class="progress">학습 진도 <b>${percent}%</b></div>
-    <progress value="${percent}" max="100" aria-label="학습 진도"></progress>
+    <div class="progress">강좌 진도 <b>${percent}%</b></div>
+    <progress value="${percent}" max="100" aria-label="강좌 진도"></progress>
     <div class="caption">공개 강의 <span>${lessons.length}</span></div>
     ${lessons.map((l,i) => `
       <button class="lesson ${l===lesson()?'active':''}" data-index="${i}">
         ${icon(l.done?'circle-check':'file-text')}<span>${label(course(),i)}. ${escapeText(l.title)}</span>
+        <small class="${l===lesson()?'currentPercent':''}">${lessonProgress(l)}%</small>
       </button>
       ${l===lesson() ? l.sections.map((s,j)=>`<button class="section" data-section="${j}">${escapeText(s.title)}</button>`).join('') : ''}
     `).join('')}
@@ -352,6 +407,7 @@ function adjacentLessons() {
 }
 
 function switchTab(name) {
+  readingSession?.stop();
   tab = name;
   const l = lesson();
   const published = isPublishedLesson(l);
@@ -377,7 +433,9 @@ function switchTab(name) {
       save();
     };
   }
-  document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{ switchTab(btn.dataset.name); window.scrollTo(0,0); });
+  document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{
+    if (tab !== btn.dataset.name) switchTab(btn.dataset.name);
+  });
   $('#bookmark').onclick = e => {
     l.star = !l.star;
     e.currentTarget.setAttribute('aria-pressed', l.star);
@@ -405,11 +463,12 @@ function switchTab(name) {
       $('.references').id = 'references';
       l.mount?.(article);
     }
-    if(l.quiz) $('#review').onclick = () => { switchTab('확인 퀴즈'); window.scrollTo(0,0); };
+    if(l.quiz) $('#review').onclick = () => switchTab('확인 퀴즈');
     const updateDone = () => $('#done').innerHTML = icon('check')+(l.done?'학습 완료 취소':'학습 완료');
     updateDone();
     $('#done').onclick = () => { l.done=!l.done; save(); sidebar(); updateDone(); };
   }
+  readingSession = trackReading(article, l, tab === '확인 퀴즈');
   markSection();
 }
 function quiz(l) {
