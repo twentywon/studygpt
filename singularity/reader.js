@@ -2,15 +2,15 @@
 const singularity = (() => {
   const units = [], lessons = [], models = {};
   const coverSource = 'https://github.com/openstax/osbooks-foundations-information-systems/blob/057882c68a7867af80c42e86937d3a2454bfd86a/modules/m00012/index.cnxml';
-  const overview = `<div class="future-intro"><strong>AI가 다음 세대의 AI를 만든다면, 무엇부터 달라질까?</strong>
-    <p>6부에 걸쳐 연구실에서 확인된 성과와 현장에서 쓰이는 기술을 살펴보고, 미래를 가르는 조건을 직접 바꿔 봅니다. 각 강의는 자료 읽기, 비교 실습, 토론과 퀴즈를 포함해 약 30~40분입니다.</p>
+  const overview = `<div class="future-intro"><strong>AI의 자기개선부터 사회 변화까지, 기술적 특이점의 조건과 전망</strong>
+    <p>6부에 걸쳐 연구실에서 확인된 성과와 현장에서 쓰이는 기술을 살펴보고, 미래를 가르는 조건을 직접 바꿔 봅니다. 각 강의는 자료 읽기, 비교 실습, 사례 분석, 토론과 퀴즈를 포함해 약 45~50분입니다.</p>
     <small>2026년 12월 편집 · 관측 시점은 자료별로 표기했습니다. 실습에 쓰는 가정과 실제 관측값은 구분해서 표시합니다.</small></div>`;
   const link = ([title, url]) => `<a target="_blank" rel="noopener" href="${url}">${title} ↗</a>`;
   const prose = text => text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   const format = value => value.toLocaleString('ko-KR',{maximumFractionDigits: 3});
   const minutes = {source:5, lab:8, debate:6, quiz:5};
   const practiceMinutes = Object.values(minutes).reduce((a,b)=>a+b,0);
-  const schedule = `자료 읽기 ${minutes.source}분 · 비교 실습 ${minutes.lab}분 · 사례 토론 ${minutes.debate}분 · 퀴즈 ${minutes.quiz}분`;
+  const schedule = `자료 읽기 ${minutes.source}분 · 비교 실습 ${minutes.lab}분 · 사례 토론 ${minutes.debate}분`;
 
   // Public ARC-AGI-2 training example 6150a2bd, flattened in row order.
   const pairs = [['552100000','000001255'],['338370500','005073833'],['635680400','004086536']];
@@ -124,9 +124,9 @@ const singularity = (() => {
 
   function unit(title, chapters) {
     const topics = [];
-    for (const {number, title, question, finding, sections, sources, quiz} of chapters) {
+    for (const {number, title, summary, finding, sections, sources, quiz} of chapters) {
       const model = models[number];
-      topics.push(['', title, question]);
+      topics.push(['', title, summary]);
       const body = sections.map(([title,...items])=>({title,html:items.map(block).join('')}));
       body[0].html = `<div class="focus future-finding"><b>연구와 현장</b>${prose(finding)}<small>${link(sources[0])}</small></div>` + body[0].html;
       body[0].html += `<p class="future-plan">${schedule}</p>`;
@@ -134,6 +134,10 @@ const singularity = (() => {
         id:'singularity-'+number, title, sections:body, quiz,
         practiceMinutes,
         mount(article) {
+          const analysis = this.sections.find(section => section.minutes);
+          const plan = article.querySelector('.future-plan');
+          if (analysis) plan.append(` · 심화 사례 ${analysis.minutes}분`);
+          plan.append(` · 퀴즈 ${minutes.quiz}분`);
           mountLab(article.querySelector('.future-lab'),model);
           const puzzleForm = article.querySelector('.arc-task form');
           if (puzzleForm) mountPuzzle(puzzleForm);

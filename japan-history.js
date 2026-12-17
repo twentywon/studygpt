@@ -8,7 +8,7 @@ function instrument(title, context, provisions) {
 
 const japanTopics = syllabus.flatMap(unit => unit.topics);
 
-function historyLesson(number, {id, sections, timeline, references, quiz, quizVersion}) {
+function historyLesson(number, {id, sections, timelineTitle, timeline, references, quiz, quizVersion}) {
   const [period, title] = japanTopics[number - 1];
   const chapters = sections.map(([heading, text]) => ({
     title: heading,
@@ -17,7 +17,7 @@ function historyLesson(number, {id, sections, timeline, references, quiz, quizVe
         : `<p>${block.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`).join('')
   }));
   chapters.push({
-    title: '흐름을 짚는 연표',
+    title: '연표 · ' + timelineTitle,
     html: `<ol class="chronicle">${timeline.map(([date, event, explanation]) =>
       `<li><time>${date}</time><b>${event}</b>${explanation}</li>`).join('')}</ol>`
   });
@@ -63,8 +63,8 @@ function mountChronicle(article) {
   list.before(toggle);
 }
 
-function historyTable(caption, headings, rows) {
-  return `<figure><table><thead><tr>${headings.map(heading => `<th scope="col">${heading}</th>`).join('')}</tr></thead>
+function historyTable(caption, headings, rows, addedContext = false) {
+  return `<figure${addedContext ? ' data-context' : ''}><table><thead><tr>${headings.map(heading => `<th scope="col">${heading}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${label}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>
     <figcaption>${caption}</figcaption></figure>`;
 }

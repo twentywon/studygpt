@@ -58,7 +58,22 @@ function readingPoint(article) {
   const section = article.children[part];
   const block = [...section.children].findLastIndex(above);
   const {top, height} = blockBounds(section, block);
-  return {ratio, part, block, offset:(line - top) / height};
+  return {ratio, part, block, offset:(line - top) / height, edition:2};
+}
+
+// Saved positions from the shorter edition count only the original blocks.
+function expandedPoint(article, point) {
+  if (!point || point.edition || point.part === undefined) return point;
+  const sections = [...article.children];
+  const section = sections.filter(el => !el.classList.contains('workshop'))[point.part];
+  if (!section) return {ratio:point.ratio};
+  const blocks = [...section.children];
+  const anchor = blocks.filter(el => !el.hasAttribute('data-context'))[point.block];
+  // The preview of the next lecture now follows the case discussion.
+  const target = anchor ?? (point.block >= 0 && article.querySelector('.next-topic'));
+  if (!target) return {...point, part:sections.indexOf(section), edition:2};
+  return {...point, part:sections.indexOf(target.parentElement),
+    block:[...target.parentElement.children].indexOf(target), edition:2};
 }
 
 function goToPoint(article, point) {
@@ -74,7 +89,7 @@ function goToPoint(article, point) {
 function trackReading(article, item, inQuiz) {
   const study = item.study ??= {};
   const view = inQuiz ? 'quiz' : 'body';
-  let point = item.done && !inQuiz && study.body?.ratio === 1 ? null : study[view];
+  let point = item.done && !inQuiz && study.body?.ratio === 1 ? null : expandedPoint(article, study[view]);
   study.visited = Date.now();
   study.inQuiz = inQuiz;
 

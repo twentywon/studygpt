@@ -59,6 +59,8 @@ function installCurriculum(target, units, lessons, legacyFirst = false) {
     const { memo, star, done } = previous ?? {};
     const matching = previous?.id === content.id ? previous : null;
     const published = { ...content, memo, star, done, answers:matching?.answers ?? {}, study:matching?.study };
+    const example = workshops.get(content.id);
+    if (example) published.sections = [...content.sections, workshopSection(example)];
     publishedLessons.add(published);
     return published;
   });
@@ -113,10 +115,10 @@ function syllabusRows({ units, available }) {
   return units.map((part,i) => `
     <div class="unit">
       <h3>${i+1}부 · ${part.title}</h3>
-      ${part.topics.map(([period,title,question]) => {
+      ${part.topics.map(([period,title,summary]) => {
         number++;
         const content = `<b>제${number}강</b>
-          <span class="lectureName"><strong>${title}</strong><small>${question}</small></span>
+          <span class="lectureName"><strong>${title}</strong><small>${summary}</small></span>
           ${period ? `<span class="period">${formatPeriod(period)}</span>` : ''}`;
         const published = available[number - 1];
         return published
@@ -350,8 +352,7 @@ function markSection() {
 }
 window.addEventListener('scroll',markSection,{passive:true});
 
-// Base the estimate on the text a learner sees, plus time to use the
-// graph, try each embedded question and review the timeline.
+// Count visible text once and add time for the activities in each course.
 function studyTime(lesson) {
   const charactersPerMinute = 400;
   if (!isPublishedLesson(lesson)) {
@@ -363,11 +364,12 @@ function studyTime(lesson) {
   template.innerHTML = lesson.sections.map(s => s.html).join(' ');
   const content = template.content;
   const lab = content.querySelector('.econ-lab, #production-plot');
-  let activities = lab ? 6 : (lesson.practiceMinutes ?? 0);
+  let activities = (lab ? 6 : 0) + (lesson.practiceMinutes ?? 0);
+  activities += lesson.sections.reduce((sum, section) => sum + (section.minutes ?? 0), 0);
   if (content.querySelector('.chronicle')) activities += 2;
   content.querySelectorAll('details').forEach(item => {
     // Transcriptions, optional digressions and solutions are extra reading.
-    const question = lab && !item.classList.contains('original') && item.querySelector('summary');
+    const question = lab && !item.closest('.case-task') && !item.classList.contains('original') && item.querySelector('summary');
     if (question) {
       activities += 1.5;
       item.replaceWith(question.textContent);
@@ -450,7 +452,7 @@ function switchTab(name) {
     quiz(l);
   } else {
     article.innerHTML = l.sections.map((s,i)=>`
-      <section id="part${i}">
+      <section id="part${i}"${s.minutes ? ' class="workshop"' : ''}>
         <h2><span>${String(i+1).padStart(2,'0')}</span>${escapeText(s.title)}</h2>
         ${published ? s.html : escapeText(s.body).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('')}
         ${s.note?`<div class="note">${icon('lightbulb')}${escapeText(s.note)}</div>`:''}
@@ -462,6 +464,7 @@ function switchTab(name) {
       });
       $('.references').id = 'references';
       l.mount?.(article);
+      mountWorkshop(article, l);
     }
     if(l.quiz) $('#review').onclick = () => switchTab('확인 퀴즈');
     const updateDone = () => $('#done').innerHTML = icon('check')+(l.done?'학습 완료 취소':'학습 완료');

@@ -489,3 +489,23 @@ details p{font-size:.95em;margin-top:0}
   .instrument dt {margin-bottom:3px}
   .reader .excerpt blockquote {padding:14px 16px}
 }
+
+/* Applied case readings */
+.workshop caption{text-align:left;font-size:1.04em;font-weight:650;line-height:1.6;color:var(--heading-text);padding:12px 0}
+.workshop table{margin:1.6em 0}
+.workshop th[scope=row]{color:var(--heading-text);background:var(--panel)}
+.workshop .case-task{margin:1.7em 0 0;padding:0 0 0 1.1em;border-left:3px solid var(--bar)}
+.case-task>p{margin:.5em 0}
+.case-time{color:var(--muted);font-size:.82em;margin-left:.8em;white-space:nowrap}
+.case-task form,.case-task label{display:flex;align-items:center;flex-wrap:wrap;gap:.6em;font-size:.94em}
+.case-task label{margin:0}
+.case-task input{width:8em;max-width:100%;margin:0;padding:8px 10px;background:var(--paper);border:1px solid var(--diagram-line)}
+.case-task form button{background:var(--accent-panel);color:var(--blue);padding:5px 14px;border-radius:8px;font-weight:650}
+.case-task output:not(:empty){color:var(--blue);font-size:.92em;flex-basis:100%}
+.case-task details{margin:12px 0 0}
+.case-task summary{padding:9px 0;font-size:.86em}
+@media(max-width:600px){
+  .workshop .case-task{padding-left:.8em}
+  .workshop th,.workshop td{padding:10px 5px;word-break:normal}
+  .case-task form,.case-task label{gap:6px}
+}
